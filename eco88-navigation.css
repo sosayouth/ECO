@@ -1,0 +1,35 @@
+
+/* ECO:ON V0.87.1 shared public navigation */
+.eco88-shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh;align-items:start}
+.eco88-workspace{min-width:0;width:100%}
+.eco88-sidebar{position:sticky;top:0;height:100vh;height:100dvh;min-width:0;box-sizing:border-box;background:#1c2a4b;color:#fff;display:flex;flex-direction:column;padding:21px 13px;overflow:auto;z-index:40;align-self:start}
+.eco88-sidebar .eco88-brand{padding:8px 10px 24px;background:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.eco88-brand b{display:block;font-size:30px;line-height:1.3;letter-spacing:-1px}
+.eco88-brand small{display:block;margin:4px 0 0;color:#cbd7fa;font-size:12px;font-weight:400}
+.eco88-sidebar .portal-nav{position:static;background:none;border:0;z-index:auto}
+.eco88-sidebar .nav-inner{padding:0;display:grid;gap:6px;max-width:none;margin:0}
+.eco88-sidebar .portal-nav a{display:block;text-align:left;color:#d9e4fa;font-size:14px;line-height:1.5;font-weight:650;white-space:normal;padding:12px 11px;border:0;border-radius:7px;background:none;text-decoration:none}
+.eco88-sidebar .portal-nav a[aria-current=page]{color:white;background:#3658ba}
+.eco88-sidebar .portal-nav a:hover{background:#2d4171;color:white}
+.eco88-sidebar .portal-nav .nav-admin{margin:12px 0 0;background:#fff;color:#284493;text-align:center}
+.eco88-toggle{display:none}
+.eco88-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;min-height:54px;background:#fff;color:#1d2940;border-bottom:1px solid #dce3ef;padding:12px clamp(12px,3vw,28px);font-size:13px}
+.eco88-top span{color:#3559c7;background:#e9effc;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:650}
+.eco88-sidebar a:focus-visible,.eco88-toggle:focus-visible{outline:3px solid #f1bb62;outline-offset:2px}
+@media(min-width:861px) and (max-width:1160px){.eco88-viewer #page-viewer .grid{grid-template-columns:minmax(0,1fr)}.eco88-viewer #tradeCards87{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+ .eco88-shell{display:block;min-width:0}
+ .eco88-sidebar{position:sticky;top:0;height:auto;max-height:70vh;max-height:70dvh;padding:0 12px;overflow:auto;z-index:90;box-shadow:0 2px 7px #14244726}
+ .eco88-sidebar .eco88-brand{padding:8px 0;min-height:54px}
+ .eco88-brand b{font-size:23px}
+ .eco88-brand small{display:none}
+ .eco88-sidebar .eco88-toggle{display:none}
+ .eco88-sidebar[data-enhanced] .eco88-toggle{display:flex;align-items:center;justify-content:center;width:auto;min-height:40px;padding:7px 13px;border:1px solid #8da3d6;border-radius:8px;background:#263c6b;color:white;font-size:14px;font-weight:650;cursor:pointer}
+ .eco88-sidebar[data-enhanced][data-open=false] .portal-nav{display:none}
+ .eco88-sidebar .nav-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0 0 10px;overflow:visible}
+ .eco88-sidebar .portal-nav a{font-size:13px;padding:10px 9px;min-height:42px;display:flex;align-items:center;white-space:normal}
+ .eco88-sidebar .portal-nav .nav-admin{margin:0;justify-content:center;grid-column:1/-1}
+ .eco88-top{min-height:42px;padding:8px 12px}
+ .eco88-workspace [id]{scroll-margin-top:64px}
+}
+@media print{.eco88-shell{display:block}.eco88-sidebar,.eco88-top{display:none!important}.eco88-workspace{width:100%}}
