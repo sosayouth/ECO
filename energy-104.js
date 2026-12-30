@@ -1,5 +1,5 @@
 "use strict";
-/* ECO:ON V1.04: public aggregate evidence only; no customer or account identifiers. */
+/* ECO:ON V1.05: public aggregate evidence only; no customer or account identifiers. */
 window.ECOEnergy=(()=>{
  const E={period:"2026.11.05~12.04",days:30,amount:3948260,quantity:12985,contract:600,billing:180,peak:136,base:1497600,energy:1829937,climate:116865,fuel:64925,lagging:-14976,leading:8985,subtotal:3503336,vat:350334,fund:94590,pfLag:97,pfLead:92,previous:8611,lastYear:13085,loads:[4474,4805,3706],rates:[94.3,140.4,197.9]};
  const G={period:"2026.11.11~12.08",days:28,amount:1365520,quantity:990.8186,heat:42409.0177,heatUnit:42.802,correction:.9938,readNow:46174,readPrev:45177,printedReading:991,energy:1237040,meter:4350,vat:124139,rounding:-9,previous:363.7308,lastYear:1501.242,rates:[29.2200,30.1222,20.6096]};
@@ -13,10 +13,32 @@ window.ECOEnergy=(()=>{
  function cards(a,items){const g=el("div",null,"grid facility-metrics");for(const [title,value,note] of items){const c=el("div",null,"annual-tile");c.append(el("span",title),el("strong",value),el("small",note,"muted"));g.append(c)}a.append(g);return g}
  function url(a,title,href){const x=el("a",title);x.href=href;x.target="_blank";x.rel="noopener noreferrer";a.append(x)}
  function field(a,title,opts,initial,change){const l=el("label",title),s=el("select");for(const [v,t] of opts){const o=el("option",t);o.value=v;s.append(o)}s.value=initial;l.append(s);a.append(l);s.onchange=()=>change(s.value);return s}
+ function pvShares(profile){return profile==="low"?[1,0,0]:profile==="mid"?[0,1,0]:profile==="high"?[0,0,1]:mix}
+ function pvWeighted(key,profile){const shares=pvShares(profile);return total(tariff[key].map((x,i)=>x*shares[i]))}
+ function pvMultiplier(tax){return tax?1+vat+fund:1}
+ function pvRate(key,profile,tax){return (pvWeighted(key,profile)+add)*pvMultiplier(tax)}
  function pvStats(rows,ratio=1,profile="mix",tax=true,carbonPrice=10000){
-  const shares=profile==="low"?[1,0,0]:profile==="mid"?[0,1,0]:profile==="high"?[0,0,1]:mix;
-  const calc=rs=>{const gen=total(rs.map(r=>r.generation)),used=gen*ratio;const cost=total(rs.map(r=>{const rate=total(tariff[season(+r.date.slice(5,7))].map((x,i)=>x*shares[i]))+add;return r.generation*ratio*rate*(tax?1+vat+fund:1)}));return {gen,used,cost,carbon:used*factor/1000,value:used*factor/1000*carbonPrice}};
+  const calc=rs=>{const gen=total(rs.map(r=>r.generation)),used=gen*ratio;const cost=total(rs.map(r=>{const rate=pvWeighted(season(+r.date.slice(5,7)),profile)+add;return r.generation*ratio*rate*pvMultiplier(tax)}));return {gen,used,cost,carbon:used*factor/1000,value:used*factor/1000*carbonPrice}};
   return {all:calc(rows),actual:calc(rows.filter(r=>r.actual)),estimated:calc(rows.filter(r=>!r.actual))};
+ }
+ function pvEvidence(a,rows,z,ratio,profile,tax,price){
+  const r=z.all,shares=pvShares(profile),periods=[...new Set(rows.map(x=>x.date.slice(0,7)))].sort();
+  const e=el("section",null,"section");a.append(e);e.append(el("h3","태양광 예산 절감액 산출근거·산식"));
+  p(e,"산정 대상: "+periods.map(x=>x.slice(0,4)+"."+x.slice(5)).join(", ")+" · 발전 기록이 있는 기간만 산정. 연간 확정 절감액 아님.");
+  p(e,"설비 근거: 106.26 kWp 태양광 발전설비(사용전검사 확인서 및 2026.12.22 모니터 표기). ESS·매전·역송 기능이 없는 것으로 현장 전달받았으나 자가소비율은 별도 계측 전까지 가정값입니다. 설비 용량 자체가 아니라 발전 기록을 산식에 사용합니다.");
+  const formula=el("div",null,"notice");e.append(formula);
+  p(formula,"① 자가소비량 = 발전량 × 자가소비율 = "+num(r.gen,1)+" kWh × "+ratio+"% = "+num(r.used,1)+" kWh","");
+  p(formula,"② 회피단가 = (계절별 경부하·중간부하·최대부하 요금의 가중평균 + 기후환경요금 9원 + 연료비조정요금 5원) × "+(tax?"(1 + 부가세 0.10 + 기금 0.027) = 가산계수 1.127":"1 (세금·기금 제외)"),"");
+  p(formula,"③ 예상 절감액 = Σ(월별 발전량 × 자가소비율 × 해당 계절 회피단가) = "+money(r.cost),"");
+  p(e,"요금제: 2026년 12월 전기요금 고지서의 일반용(을) 고압A 선택Ⅱ · 검침기간 "+E.period+". 시간대별 실제 태양광 발전량이 없어 기본값은 아래 구매전력 비중을 대용합니다.");
+  table(e,["시간대","12월 구매량(kWh)","구매전력 비중","현재 적용 비중"],["경부하","중간부하","최대부하"].map((n,i)=>[n,f(E.loads[i]),num(mix[i]*100,2)+"%",num(shares[i]*100,2)+"%"]).concat([["합계",f(E.quantity),"100%","100%"]]));
+  table(e,["계절(월)","경부하","중간부하","최대부하","가중평균","최종 회피단가(원/kWh)"],[["winter","겨울(11~2월)"],["spring","봄·가을(3~5, 9~10월)"],["summer","여름(6~8월)"]].map(([k,n])=>[n,...tariff[k].map(x=>num(x,2)),num(pvWeighted(k,profile),4),num(pvRate(k,profile,tax),4)]));
+  p(e,"계절별 발전량을 합산한 계산 내역:");
+  const groups=["winter","spring","summer"].map(k=>[k,pvStats(rows.filter(x=>season(+x.date.slice(5,7))===k),ratio/100,profile,tax,price).all]).filter(([k,x])=>rows.some(y=>season(+y.date.slice(5,7))===k));
+  table(e,["계절","발전량(kWh)","자가소비량(kWh)","회피단가(원/kWh)","예상 절감액(원)"],groups.map(([k,x])=>[seasons[k],num(x.gen,1),num(x.used,1),num(pvRate(k,profile,tax),4),f(x.cost)]).concat([["합계",num(r.gen,1),num(r.used,1),r.used?num(r.cost/r.used,4):"—",f(r.cost)]]));
+  p(e,"합계 = "+groups.map(([k,x])=>f(x.cost)+"원("+seasons[k]+")").join(" + ")+" ≈ "+money(r.cost)+". 단가와 개별 금액은 표시용 반올림이며 합계는 반올림 전 계산값을 사용합니다.");
+  p(e,"발전 실측 기록에 따른 추정 절감액 "+money(z.actual.cost)+" / 월평균 보정 발전량에 따른 추정 절감액 "+money(z.estimated.cost)+". 기본요금·역률 조정·매전수익·설비 설치 및 유지비는 포함하지 않으며, 이미 납부한 요금에서 다시 빼는 금액이 아닙니다. 12월 계약·요율을 적용한 비교 시나리오입니다.");
+  p(e,"온실가스 감축량 = 자가소비량 × 0.4330 ÷ 1,000 = "+num(r.carbon,3)+" tCO₂eq. 탄소 환산 가치 = 감축량 × "+money(price)+"/t = "+money(r.value)+" (가정 가치이며 실제 예산 절감액과 합산하지 않음).");
  }
  function pvPanel(rows,heading="태양광 자가소비·온실가스 감축 시나리오"){
   const a=section(heading);if(!rows.length){p(a,"선택 기간 발전 기록 미등록 · 절감액 및 감축량 산정 불가");return a}
@@ -28,9 +50,10 @@ window.ECOEnergy=(()=>{
    const imports=grid.every(Number.isFinite)?total(grid):null,share=imports!==null&&imports+r.used>0?r.used/(imports+r.used)*100:null;
    cards(out,[["예상 전기요금 절감액",money(r.cost),"회피 변동요금 · 조건부"],["예상 온실가스 감축량",num(r.carbon)+" tCO₂eq","소비단 전력배출계수 적용"],["예상 자가소비량",num(r.used,1)+" kWh","자가소비율 "+ratio+"% 가정"],["탄소 감축 환산 가치",money(r.value),"가정 단가 "+money(price)+"/t · 수익 아님"],["전력 자급률(추정)",share===null?"—":num(share,1)+"%","한전 구매량 + 가정 자가소비 · 직전월 대응"],["설비 발전량 / 용량",num(r.gen/106.26,1)+" kWh/kWp","106.26 kWp · 선택 기간"]]);
    table(out,["자료 구분","발전량(kWh)","자가소비 가정(kWh)","절감액(원)","감축량(tCO₂eq)"],[["실측 발전 기록",z.actual],["월평균 보정",z.estimated],["합계",r]].map(([k,x])=>[k,num(x.gen,1),num(x.used,1),f(x.cost),num(x.carbon)]));
+   pvEvidence(out,rows,z,ratio,profile,tax,price);
    const byMonth=monthSet.map(m=>({m,...pvStats(rows.filter(x=>+x.date.slice(5,7)===m),ratio/100,profile,tax,price).all}));
    interactiveChart(out,byMonth.map(x=>x.m+"월"),[{name:"예상 전기요금 절감액",values:byMonth.map(x=>x.cost),color:"#3559c7"}],{unit:"원",title:"월별 태양광 예상 절감액"});
-   table(out,["발전월","계절","발전(kWh)","회피단가(원/kWh)","예상 절감액(원)","감축량(tCO₂eq)"],byMonth.map(x=>[x.m+"월",seasons[season(x.m)],num(x.gen,1),x.used?num(x.cost/x.used):"—",f(x.cost),num(x.carbon)]));
+   table(out,["발전월","계절","발전(kWh)","회피단가(원/kWh)","예상 절감액(원)","감축량(tCO₂eq)"],byMonth.map(x=>[x.m+"월",seasons[season(x.m)],num(x.gen,1),num(pvRate(season(x.m),profile,tax)),f(x.cost),num(x.carbon)]));
    p(out,"구매전력 비교는 고지월 직전 월 대응(월별 검침일 미확보)이며 자급률은 동일 달력월 실측값이 아닙니다. 실제 발전 기록도 자가소비·시간대 미확인으로 절감액은 추정입니다. 미등록 발전월은 0으로 처리하지 않습니다.");
   }
   const label=el("label","자가소비율 가정 (%)"),slider=el("input");slider.type="range";slider.min=0;slider.max=100;slider.step=5;slider.value=100;slider.setAttribute("aria-label","자가소비율 가정");label.append(slider);ctrl.append(label);slider.oninput=()=>{ratio=+slider.value;draw()};
