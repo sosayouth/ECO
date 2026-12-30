@@ -28,7 +28,18 @@ function make(kind,w=1,d=1,h=1,color=[.57,.64,.67],x=0,y=0,z=0){
  function transformer(){base();box(0,.12,.10,.91,.70,.10,dark);box(0,.22,.20,.91,.20,.63,steel);for(let a of [-.29,0,.29]){cyl('z',a,-.07,.20,.12,.30,.57,c,.35);for(let j=0;j<4;j++)cyl('z',a,-.07,.24+j*.12,.13,.32,.025,gold,.6)}box(0,0,.78,.91,.80,.10,dark);for(let a of [-.29,0,.29])cyl('z',a,-.02,.88,.055,.10,.10,light)}
  function switchgear(){base();box(0,0,.08,.93,.90,.89,dark);for(let i=0;i<4;i++){let a=-.33+i*.22;box(a,0,.14,.18,.83,.67,c);box(a,-.47,.19,.12,.02,.57,light);box(a,.03,.82,.12,.24,.15,gold)}box(0,-.488,.39,.30,.02,.17,rubber);box(0,-.499,.44,.14,.002,.08,gold)}
  function fan(){base();cyl('y',0,-.40,.53,.46,.42,.80,steel,.83);cyl('y',0,-.44,.53,.49,.45,.04,light,.82);cyl('y',0,.40,.53,.49,.45,.04,light,.82);cyl('y',0,-.19,.53,.13,.12,.38,dark);for(let i=0;i<6;i++){let a=i*Math.PI/3;const p=(r,t)=>[r*Math.cos(a+t),0,.53+r*Math.sin(a+t)*.92];part([p(.11,-.18),p(.39,-.25),p(.36,.16),p(.14,.48)],[0,1,2,0,2,3],c)}}
- ({pump:horiz,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
+ function verticalTank(){base();cyl('z',0,0,.10,.40,.40,.73,c);cyl('z',0,0,.83,.39,.39,.08,steel);cyl('z',0,0,.91,.105,.105,.08,light,.55);cyl('y',0,-.49,.27,.11,.10,.14,steel,.55);cyl('y',0,.35,.69,.11,.10,.14,steel,.55)}
+ function rectTank(){box(0,0,.06,.98,.98,.94,c);box(0,0,0,1,1,.06,dark);for(const a of [-.31,0,.31]){box(a,-.496,.1,.015,.008,.88,steel);box(-.496,a,.1,.008,.015,.88,steel)}for(const k of [.32,.62,.92]){box(0,-.498,k,.99,.004,.012,steel);box(-.498,0,k,.004,.99,.012,steel)}}
+ function erv(){box(0,0,.12,.86,.82,.76,c);box(0,-.42,.18,.76,.025,.62,light);for(const a of [-.24,.24]){cyl('y',a,-.50,.48,.13,.24,.10,steel,.72);cyl('y',a,.40,.48,.13,.24,.10,steel,.72)}box(0,0,.88,.74,.7,.06,steel);box(-.36,0,.03,.12,.66,.09,dark);box(.36,0,.03,.12,.66,.09,dark)}
+ function wallHeater(){box(0,0,.12,.91,.87,.81,c);box(0,-.45,.20,.83,.035,.63,light);box(0,-.48,.31,.18,.024,.12,dark);for(const a of [-.19,.19])cyl('z',a,0,.01,.07,.10,.13,steel,.55)}
+ function standHeater(){verticalTank();box(0,-.40,.33,.33,.07,.32,light);box(0,-.44,.43,.13,.015,.08,dark)}
+ function centrifugal(){base();cyl('y',-.12,-.28,.49,.34,.34,.47,c);cyl('y',-.12,-.35,.49,.26,.26,.08,light,.72);box(.17,.01,.48,.28,.46,.34,c);box(.17,.01,.78,.38,.54,.12,steel);cyl('y',-.12,.20,.49,.18,.18,.21,dark)}
+ function jetFan(){box(0,.02,.02,.60,.65,.08,steel);cyl('y',0,-.44,.55,.45,.37,.88,c,.78);for(const y of [-.49,.44])cyl('y',0,y,.55,.48,.40,.05,steel,.76);cyl('y',0,-.18,.55,.15,.13,.36,dark)}
+ function filterUnit(){base();cyl('z',0,0,.10,.36,.38,.72,c);cyl('z',0,0,.82,.40,.42,.08,steel);cyl('y',0,-.49,.68,.13,.11,.18,light,.64);cyl('y',0,.31,.25,.13,.11,.18,light,.64);box(0,-.39,.39,.21,.045,.15,dark)}
+ function meter(){cyl('x',-.49,0,.40,.28,.25,.98,steel,.62);box(0,0,.28,.45,.66,.30,c);box(0,0,.56,.34,.48,.26,dark);box(0,-.245,.62,.24,.02,.13,light)}
+ function dehumidifier(){box(0,0,.12,.96,.85,.76,c);box(0,-.44,.18,.90,.04,.58,light);for(let i=0;i<7;i++)box(0,-.47,.24+i*.065,.75,.01,.022,dark);box(0,.44,.23,.82,.04,.49,steel);for(const a of [-.40,.40])box(a,0,.05,.12,.76,.07,dark)}
+ function screenUnit(){base();box(0,0,.12,.97,.91,.71,c);box(0,-.46,.24,.8,.025,.49,dark);for(let i=0;i<8;i++)box(-.35+i*.10,-.48,.25,.025,.015,.47,light);box(0,0,.83,.86,.81,.10,steel);cyl('y',0,.45,.55,.15,.15,.04,light,.60)}
+ ({verticalTank,rectTank,erv,wallHeater,standHeater,centrifugal,jetFan,filterUnit,meter,dehumidifier,screenUnit,pump:horiz,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
  return {v:new Float32Array(v),ind:new Uint16Array(ind),parts};
 }
 window.eco109Mesh={make};
