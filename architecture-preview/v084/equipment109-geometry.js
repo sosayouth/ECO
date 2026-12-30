@@ -1,0 +1,35 @@
+(()=>{'use strict';
+// All dimensions are display envelopes, not surveyed equipment dimensions.
+function make(kind,w=1,d=1,h=1,color=[.57,.64,.67],x=0,y=0,z=0){
+ if(![w,d,h,x,y,z].every(Number.isFinite)||w<=0||d<=0||h<=0)throw Error('Invalid shape envelope');
+ const v=[],ind=[],parts=[],dark=[.24,.30,.34],steel=[.53,.61,.65],light=[.76,.81,.82],rubber=[.17,.22,.24],gold=[.75,.60,.27],c=color;
+ const pos=(a,b,k)=>[x+a*w,y+b*d,z+k*h];
+ function part(points,ix,col){const po=v.length,io=ind.length;for(const p of points)v.push(...pos(...p));ind.push(...ix);parts.push([po,points.length*3,io,ix.length,col])}
+ function box(a,b,k,s,t,l,col=c){const A=a-s/2,B=a+s/2,C=b-t/2,D=b+t/2;part([[A,C,k],[B,C,k],[B,D,k],[A,D,k],[A,C,k+l],[B,C,k+l],[B,D,k+l],[A,D,k+l]],[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7],col)}
+ // Elliptic cylinders with selectable axis. 12 facets to keep full-building CPU rendering lightweight.
+ function cyl(axis,a,b,k,rx,ry,len,col=c,inner=0,n=12){const points=[],ix=[];const p=(t,ang,r)=>axis==='z'?[a+rx*r*Math.cos(ang),b+ry*r*Math.sin(ang),k+t*len]:axis==='y'?[a+rx*r*Math.cos(ang),b+t*len,k+ry*r*Math.sin(ang)]:[a+t*len,b+rx*r*Math.cos(ang),k+ry*r*Math.sin(ang)];
+ for(const t of [0,1])for(let i=0;i<n;i++)points.push(p(t,i*2*Math.PI/n,1));
+ for(let i=0;i<n;i++){let j=(i+1)%n;ix.push(i,j,n+j,i,n+j,n+i)}
+ if(inner){for(const t of [0,1])for(let i=0;i<n;i++)points.push(p(t,i*2*Math.PI/n,inner));for(let i=0;i<n;i++){let j=(i+1)%n;ix.push(i,2*n+i,2*n+j,i,2*n+j,j,n+i,n+j,3*n+j,n+i,3*n+j,3*n+i,2*n+i,3*n+i,3*n+j,2*n+i,3*n+j,2*n+j)}}else{for(let i=1;i<n-1;i++)ix.push(0,i+1,i,n,n+i,n+i+1)}
+ part(points,ix,col)}
+ function base(){box(0,0,0,1,1,.08,dark)}
+ function horiz(){base();box(0,0,.08,.65,.76,.10,steel);
+ cyl('y',0,-.39,.43,.34,.23,.41,c);cyl('y',0,-.42,.43,.38,.27,.08,steel);
+ cyl('y',0,.04,.43,.25,.18,.35,dark);for(let i=0;i<4;i++)cyl('y',0,.08+i*.071,.43,.27,.20,.026,steel);
+ cyl('y',0,-.49,.43,.14,.11,.10,light,.6);cyl('z',0,-.20,.66,.13,.12,.24,steel);cyl('z',0,-.20,.89,.18,.16,.05,light,.62);
+ box(.24,.19,.60,.20,.20,.10,dark)}
+ function booster(){base();for(let i=-1;i<=1;i++){let a=i*.29;box(a,.06,.08,.23,.74,.07,steel);cyl('z',a,-.12,.15,.10,.22,.40,c);for(let j=0;j<3;j++)cyl('z',a,-.12,.21+j*.11,.112,.25,.025,steel);cyl('z',a,-.12,.55,.084,.17,.32,dark);box(a+.07,-.12,.70,.075,.16,.09,steel);cyl('z',a,.29,.16,.075,.13,.30,steel)}
+ cyl('x',-.47,.29,.29,.085,.07,.94,steel);cyl('x',-.47,-.36,.18,.075,.06,.94,light)}
+ function submerged(){base();cyl('z',0,0,.08,.34,.37,.16,steel);cyl('z',0,0,.24,.27,.30,.53,c);cyl('z',0,0,.77,.25,.27,.10,dark);for(let i=0;i<6;i++){let a=i*Math.PI/3;box(.27*Math.cos(a),.30*Math.sin(a),.28,.055,.055,.43,steel)}cyl('z',.28,0,.23,.13,.15,.62,steel);cyl('z',.28,0,.84,.16,.19,.07,light,.58);box(0,0,.87,.20,.12,.10,dark)}
+ function cabinet(mcc=false){base();box(0,.015,.08,.97,.94,.92,c);box(0,-.465,.11,.89,.035,.85,light);if(mcc){for(let i=0;i<4;i++){box(0,-.487,.14+i*.20,.83,.018,.16,i%2?steel:c);box(.29,-.499,.19+i*.20,.08,.002,.055,dark)}}else{box(.29,-.495,.44,.055,.008,.14,dark);box(-.14,-.487,.67,.24,.018,.12,dark);for(let i=0;i<3;i++)box(-.16+i*.16,-.495,.73,.04,.008,.035,gold)}for(let i=0;i<4;i++)box(0,-.492,.16+i*.025,.54,.010,.009,dark)}
+ function outdoor(){base();box(0,0,.08,.98,.95,.82,c);box(0,-.475,.18,.84,.026,.65,dark);for(let i=0;i<7;i++)box(0,-.495,.20+i*.083,.81,.010,.024,light);box(0,0,.90,.98,.95,.055,steel);for(const a of [-.24,.24]){cyl('z',a,0,.955,.21,.37,.025,rubber,0);cyl('z',a,0,.98,.22,.39,.02,light,.79)}}
+ function ahu(){base();box(0,0,.08,.98,.95,.90,c);for(const a of [-.32,0,.32]){box(a,-.479,.15,.29,.020,.75,light);box(a+.105,-.496,.45,.04,.008,.12,dark)}for(let i=0;i<6;i++)box(-.32,-.495,.22+i*.095,.23,.008,.024,dark);box(0,0,.98,.73,.72,.02,steel);}
+ function generator(){base();box(-.14,.02,.10,.52,.69,.19,steel);box(-.15,.02,.29,.43,.55,.31,c);for(let i=0;i<4;i++)box(-.30+i*.10,.02,.61,.07,.48,.09,dark);cyl('x',.07,0,.42,.30,.25,.33,steel);box(-.44,0,.10,.10,.80,.73,dark);for(let i=0;i<5;i++)box(-.385,0,.18+i*.11,.018,.73,.035,light);box(.35,-.35,.10,.22,.24,.57,c);box(.35,-.48,.48,.16,.018,.12,dark)}
+ function transformer(){base();box(0,.12,.10,.91,.70,.10,dark);box(0,.22,.20,.91,.20,.63,steel);for(let a of [-.29,0,.29]){cyl('z',a,-.07,.20,.12,.30,.57,c,.35);for(let j=0;j<4;j++)cyl('z',a,-.07,.24+j*.12,.13,.32,.025,gold,.6)}box(0,0,.78,.91,.80,.10,dark);for(let a of [-.29,0,.29])cyl('z',a,-.02,.88,.055,.10,.10,light)}
+ function switchgear(){base();box(0,0,.08,.93,.90,.89,dark);for(let i=0;i<4;i++){let a=-.33+i*.22;box(a,0,.14,.18,.83,.67,c);box(a,-.47,.19,.12,.02,.57,light);box(a,.03,.82,.12,.24,.15,gold)}box(0,-.488,.39,.30,.02,.17,rubber);box(0,-.499,.44,.14,.002,.08,gold)}
+ function fan(){base();cyl('y',0,-.40,.53,.46,.42,.80,steel,.83);cyl('y',0,-.44,.53,.49,.45,.04,light,.82);cyl('y',0,.40,.53,.49,.45,.04,light,.82);cyl('y',0,-.19,.53,.13,.12,.38,dark);for(let i=0;i<6;i++){let a=i*Math.PI/3;const p=(r,t)=>[r*Math.cos(a+t),0,.53+r*Math.sin(a+t)*.92];part([p(.11,-.18),p(.39,-.25),p(.36,.16),p(.14,.48)],[0,1,2,0,2,3],c)}}
+ ({pump:horiz,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
+ return {v:new Float32Array(v),ind:new Uint16Array(ind),parts};
+}
+window.eco109Mesh={make};
+})();
