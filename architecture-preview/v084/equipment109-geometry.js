@@ -13,18 +13,26 @@ function make(kind,w=1,d=1,h=1,color=[.57,.64,.67],x=0,y=0,z=0){
  if(inner){for(const t of [0,1])for(let i=0;i<n;i++)points.push(p(t,i*2*Math.PI/n,inner));for(let i=0;i<n;i++){let j=(i+1)%n;ix.push(i,2*n+i,2*n+j,i,2*n+j,j,n+i,n+j,3*n+j,n+i,3*n+j,3*n+i,2*n+i,3*n+i,3*n+j,2*n+i,3*n+j,2*n+j)}}else{for(let i=1;i<n-1;i++)ix.push(0,i+1,i,n,n+i,n+i+1)}
  part(points,ix,col)}
  function base(){box(0,0,0,1,1,.08,dark)}
- function horiz(){base();box(0,0,.08,.65,.76,.10,steel);
+ function horiz(){base();box(0,0,.08,.65,.76,.10,steel);for(const a of [-.26,.26]){box(a,-.18,.16,.12,.24,.11,steel);box(a,.23,.16,.12,.24,.11,steel)}
  cyl('y',0,-.39,.43,.34,.23,.41,c);cyl('y',0,-.42,.43,.38,.27,.08,steel);
  cyl('y',0,.04,.43,.25,.18,.35,dark);for(let i=0;i<4;i++)cyl('y',0,.08+i*.071,.43,.27,.20,.026,steel);
  cyl('y',0,-.49,.43,.14,.11,.10,light,.6);cyl('z',0,-.20,.66,.13,.12,.24,steel);cyl('z',0,-.20,.89,.18,.16,.05,light,.62);
  box(.24,.19,.60,.20,.20,.10,dark)}
  function jockey(){base();box(0,0,.08,.68,.88,.09,steel);cyl("y",0,-.40,.43,.28,.26,.26,c);cyl("y",0,-.44,.43,.32,.29,.055,steel);cyl("y",0,-.12,.43,.26,.22,.50,dark);for(let i=0;i<4;i++)cyl("y",0,-.08+i*.11,.43,.28,.24,.035,steel);cyl("z",0,-.26,.67,.10,.10,.18,steel);cyl("y",0,-.49,.43,.10,.10,.09,light,.62);box(.17,.04,.67,.22,.20,.12,steel)}
- function booster(){base();for(let i=-1;i<=1;i++){let a=i*.29;box(a,.06,.08,.23,.74,.07,steel);cyl('z',a,-.12,.15,.10,.22,.40,c);for(let j=0;j<3;j++)cyl('z',a,-.12,.21+j*.11,.112,.25,.025,steel);cyl('z',a,-.12,.55,.084,.17,.32,dark);box(a+.07,-.12,.70,.075,.16,.09,steel);cyl('z',a,.29,.16,.075,.13,.30,steel)}
+ function booster(){base();for(const a of [-.44,.44])box(a,0,.08,.07,.90,.06,steel);for(let i=-1;i<=1;i++){let a=i*.29;box(a,.06,.08,.23,.74,.07,steel);cyl('z',a,-.12,.15,.10,.22,.40,c);for(let j=0;j<3;j++)cyl('z',a,-.12,.21+j*.11,.112,.25,.025,steel);cyl('z',a,-.12,.55,.084,.17,.32,dark);box(a+.07,-.12,.70,.075,.16,.09,steel);cyl('z',a,.29,.16,.075,.13,.30,steel)}
  cyl('x',-.47,.29,.29,.085,.07,.94,steel);cyl('x',-.47,-.36,.18,.075,.06,.94,light)}
  function submerged(){base();cyl('z',0,0,.08,.34,.37,.16,steel);cyl('z',0,0,.24,.27,.30,.53,c);cyl('z',0,0,.77,.25,.27,.10,dark);for(let i=0;i<6;i++){let a=i*Math.PI/3;box(.27*Math.cos(a),.30*Math.sin(a),.28,.055,.055,.43,steel)}cyl('z',.28,0,.23,.13,.15,.62,steel);cyl('z',.28,0,.84,.16,.19,.07,light,.58);box(0,0,.87,.20,.12,.10,dark)}
- function cabinet(mcc=false){base();box(0,.015,.08,.97,.94,.92,c);box(0,-.465,.11,.89,.035,.85,light);if(mcc){for(let i=0;i<4;i++){box(0,-.487,.14+i*.20,.83,.018,.16,i%2?steel:c);box(.29,-.499,.19+i*.20,.08,.002,.055,dark)}}else{box(.29,-.495,.44,.055,.008,.14,dark);box(-.14,-.487,.67,.24,.018,.12,dark);for(let i=0;i<3;i++)box(-.16+i*.16,-.495,.73,.04,.008,.035,gold)}for(let i=0;i<4;i++)box(0,-.492,.16+i*.025,.54,.010,.009,dark)}
- function outdoor(){base();box(0,0,.08,.98,.95,.82,c);box(0,-.475,.18,.84,.026,.65,dark);for(let i=0;i<7;i++)box(0,-.495,.20+i*.083,.81,.010,.024,light);box(0,0,.90,.98,.95,.055,steel);for(const a of [-.24,.24]){cyl('z',a,0,.955,.21,.37,.025,rubber,0);cyl('z',a,0,.98,.22,.39,.02,light,.79)}}
- function ahu(){base();box(0,0,.08,.98,.95,.90,c);for(const a of [-.32,0,.32]){box(a,-.479,.15,.29,.020,.75,light);box(a+.105,-.496,.45,.04,.008,.12,dark)}for(let i=0;i<6;i++)box(-.32,-.495,.22+i*.095,.23,.008,.024,dark);box(0,0,.98,.73,.72,.02,steel);}
+ function cabinet(mcc=false){base();box(0,.015,.08,.97,.94,.92,c);box(0,-.465,.11,.89,.035,.85,light);for(const a of [-.46,.46])box(a,-.48,.11,.025,.013,.85,steel);box(0,-.48,.91,.88,.015,.04,steel);if(mcc){for(let i=0;i<4;i++){box(0,-.487,.14+i*.20,.83,.018,.16,i%2?steel:c);box(.29,-.499,.19+i*.20,.08,.002,.055,dark)}}else{box(.29,-.495,.44,.055,.008,.14,dark);box(-.14,-.487,.67,.24,.018,.12,dark);for(let i=0;i<3;i++)box(-.16+i*.16,-.495,.73,.04,.008,.035,gold)}for(let i=0;i<4;i++)box(0,-.492,.16+i*.025,.54,.010,.009,dark)}
+ function outdoor(){ // External casing concept; no manufacturer-specific fan or internal layout asserted.
+ base();box(0,0,.08,.98,.95,.82,c);box(0,-.475,.18,.84,.026,.65,dark);
+ for(let i=0;i<9;i++)box(0,-.495,.20+i*.065,.81,.010,.018,light);
+ for(const a of [-.46,.46]){box(a,.02,.10,.04,.91,.80,steel);box(a,-.49,.12,.04,.015,.76,light)}
+ box(0,0,.90,.98,.95,.055,steel);
+ // A continuous grille represents ventilation, not a count of fans.
+ box(0,0,.955,.78,.72,.015,rubber);for(let i=0;i<8;i++)box(-.34+i*.097,0,.972,.018,.73,.012,light);
+ box(0,.41,.13,.84,.03,.70,c);box(.31,.43,.43,.035,.012,.13,dark);
+ }
+ function ahu(){base();box(0,0,.08,.98,.95,.90,c);for(const a of [-.43,.43])box(a,0,.08,.04,.94,.90,steel);box(0,0,.92,.94,.93,.05,steel);for(const a of [-.32,0,.32]){box(a,-.479,.15,.29,.020,.75,light);box(a+.105,-.496,.45,.04,.008,.12,dark)}for(let i=0;i<6;i++)box(-.32,-.495,.22+i*.095,.23,.008,.024,dark);box(0,0,.98,.73,.72,.02,steel);}
  function generator(){base();box(-.14,.02,.10,.52,.69,.19,steel);box(-.15,.02,.29,.43,.55,.31,c);for(let i=0;i<4;i++)box(-.30+i*.10,.02,.61,.07,.48,.09,dark);cyl('x',.07,0,.42,.30,.25,.33,steel);box(-.44,0,.10,.10,.80,.73,dark);for(let i=0;i<5;i++)box(-.385,0,.18+i*.11,.018,.73,.035,light);box(.35,-.35,.10,.22,.24,.57,c);box(.35,-.48,.48,.16,.018,.12,dark)}
  function transformer(){base();box(0,.12,.10,.91,.70,.10,dark);box(0,.22,.20,.91,.20,.63,steel);for(let a of [-.29,0,.29]){cyl('z',a,-.07,.20,.12,.30,.57,c,.35);for(let j=0;j<4;j++)cyl('z',a,-.07,.24+j*.12,.13,.32,.025,gold,.6)}box(0,0,.78,.91,.80,.10,dark);for(let a of [-.29,0,.29])cyl('z',a,-.02,.88,.055,.10,.10,light)}
  function switchgear(){base();box(0,0,.08,.93,.90,.89,dark);for(let i=0;i<4;i++){let a=-.33+i*.22;box(a,0,.14,.18,.83,.67,c);box(a,-.47,.19,.12,.02,.57,light);box(a,.03,.82,.12,.24,.15,gold)}box(0,-.488,.39,.30,.02,.17,rubber);box(0,-.499,.44,.14,.002,.08,gold)}
