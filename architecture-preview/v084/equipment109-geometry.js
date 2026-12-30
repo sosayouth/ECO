@@ -18,6 +18,7 @@ function make(kind,w=1,d=1,h=1,color=[.57,.64,.67],x=0,y=0,z=0){
  cyl('y',0,.04,.43,.25,.18,.35,dark);for(let i=0;i<4;i++)cyl('y',0,.08+i*.071,.43,.27,.20,.026,steel);
  cyl('y',0,-.49,.43,.14,.11,.10,light,.6);cyl('z',0,-.20,.66,.13,.12,.24,steel);cyl('z',0,-.20,.89,.18,.16,.05,light,.62);
  box(.24,.19,.60,.20,.20,.10,dark)}
+ function jockey(){base();box(0,0,.08,.68,.88,.09,steel);cyl("y",0,-.40,.43,.28,.26,.26,c);cyl("y",0,-.44,.43,.32,.29,.055,steel);cyl("y",0,-.12,.43,.26,.22,.50,dark);for(let i=0;i<4;i++)cyl("y",0,-.08+i*.11,.43,.28,.24,.035,steel);cyl("z",0,-.26,.67,.10,.10,.18,steel);cyl("y",0,-.49,.43,.10,.10,.09,light,.62);box(.17,.04,.67,.22,.20,.12,steel)}
  function booster(){base();for(let i=-1;i<=1;i++){let a=i*.29;box(a,.06,.08,.23,.74,.07,steel);cyl('z',a,-.12,.15,.10,.22,.40,c);for(let j=0;j<3;j++)cyl('z',a,-.12,.21+j*.11,.112,.25,.025,steel);cyl('z',a,-.12,.55,.084,.17,.32,dark);box(a+.07,-.12,.70,.075,.16,.09,steel);cyl('z',a,.29,.16,.075,.13,.30,steel)}
  cyl('x',-.47,.29,.29,.085,.07,.94,steel);cyl('x',-.47,-.36,.18,.075,.06,.94,light)}
  function submerged(){base();cyl('z',0,0,.08,.34,.37,.16,steel);cyl('z',0,0,.24,.27,.30,.53,c);cyl('z',0,0,.77,.25,.27,.10,dark);for(let i=0;i<6;i++){let a=i*Math.PI/3;box(.27*Math.cos(a),.30*Math.sin(a),.28,.055,.055,.43,steel)}cyl('z',.28,0,.23,.13,.15,.62,steel);cyl('z',.28,0,.84,.16,.19,.07,light,.58);box(0,0,.87,.20,.12,.10,dark)}
@@ -46,7 +47,7 @@ function make(kind,w=1,d=1,h=1,color=[.57,.64,.67],x=0,y=0,z=0){
  function hydrant(){box(0,0,.06,.98,.94,.94,c);box(0,-.48,.12,.9,.035,.84,light);box(0,-.499,.55,.58,.002,.20,c);box(.35,-.50,.34,.055,.005,.10,dark)}
  function exitLamp(){box(0,0,.12,.98,.96,.76,steel);box(0,-.49,.19,.85,.025,.62,c);box(0,-.507,.45,.61,.008,.10,light)}
  function callpoint(){box(0,0,.06,.96,.94,.86,c);cyl('y',0,-.50,.54,.22,.20,.05,light);cyl('y',0,-.55,.54,.13,.12,.025,dark)}
- ({capacitor,sprUp:()=>sprinkler(true),sprDown:()=>sprinkler(false),sprBoth:()=>sprinkler(true,true),extinguisher,heatDetector:()=>detector(false),smokeDetector:()=>detector(true),hydrant,exitLamp,callpoint,verticalTank,rectTank,erv,wallHeater,standHeater,centrifugal,jetFan,filterUnit,meter,dehumidifier,screenUnit,pump:horiz,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
+ ({capacitor,sprUp:()=>sprinkler(true),sprDown:()=>sprinkler(false),sprBoth:()=>sprinkler(true,true),extinguisher,heatDetector:()=>detector(false),smokeDetector:()=>detector(true),hydrant,exitLamp,callpoint,verticalTank,rectTank,erv,wallHeater,standHeater,centrifugal,jetFan,filterUnit,meter,dehumidifier,screenUnit,pump:horiz,jockey,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
  return {v:new Float32Array(v),ind:new Uint16Array(ind),parts};
 }
 window.eco109Mesh={make};
