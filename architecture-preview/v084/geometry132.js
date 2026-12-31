@@ -39,8 +39,9 @@ const rows={
 };
 const known=new Map(),tubes=new Map();
 function tube(o){ // only original simple planar axis-aligned strips; not reconstructed routes.
- const [x0,y0,z0,x1,y1,z1]=o.box,dx=x1-x0,dy=y1-y0;
- if(Math.abs(z1-z0)>1e-4||Math.min(dx,dy)>.081||Math.max(dx,dy)<.09||o.parts.length!==1||o.parts[0][1]!==12)return;
+ const [x0,y0,zLo,x1,y1,zHi]=o.box,dx=x1-x0,dy=y1-y0,z0=(zLo+zHi)/2;
+ if(Math.min(dx,dy)>.081||Math.max(dx,dy)<.09||o.parts.length!==1)return;
+ const flat=Math.abs(zHi-zLo)<1e-4&&o.parts[0][1]===12,extruded=o.displayExtrusion129&&Math.abs(zHi-zLo-.14)<1e-4&&o.parts[0][1]===24;if(!flat&&!extruded)return;
  const alongX=dx>dy,r=.07,cy=(y0+y1)/2,cx=(x0+x1)/2;
  // width perpendicular is .08; long axis bounds are original endpoints.
  const a=alongX?[x0,cy,z0]:[cx,y0,z0],b=alongX?[x1,cy,z0]:[cx,y1,z0];
