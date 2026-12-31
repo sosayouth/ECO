@@ -1,0 +1,18 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id),e=(t,v,c)=>{const n=document.createElement(t);if(v!=null)n.textContent=v;if(c)n.className=c;return n},b=(t,fn)=>{const n=e('button',t);n.type='button';n.onclick=fn;return n};
+const cad=$('source133'),pipe=$('pipe128');if(!cad||!pipe||!window.eco134||!window.eco128)return;
+const panel=e('section',null,'p128');panel.id='review134';cad.after(panel);
+const open=k=>window.eco128.apply(k,'B1');
+panel.append(e('h2','지하 1층 화장실 입체 배관 · M-309~310'),e('p','준공 도면 압축본에서 확보한 확대배관 평면도-1의 원본 배관 선형을 건축 A-102 중앙 화장실 벽체와 비교했습니다. M-303(지하 1층) 연결 문자와 공간 배치를 대조한 설계 참고입니다.'),e('p','건축 벽체 기준 11개 X/Y 대응점, 원 CAD 1:1 평행이동. 최대 축별 잔차 약 0.076m. 실측 정확도·실제 설치 위치가 아닙니다. 표시 외경 70mm, 표시 Z -0.85m는 가상 높이입니다. 외부 연결선 및 용도 미확정 원 레이어 -/--는 미표시.','p128warn'));
+const row=e('div',null,'p128row');row.append(b('전체 배관 90개',()=>open('wc134')),b('화장실 벽·바닥 함께',()=>open('wccontext134')),b('배수 45개',()=>open('drain134')),b('오수 40개',()=>open('sewer')),b('통기 4개',()=>open('vent134')),b('우수이용 후보 1개',()=>open('reuse134')));panel.append(row);
+const lower=e('section',null,'p128');lower.id='rain134';panel.after(lower);
+lower.append(e('h2','빗물저류조 건축 하부 구조 및 제어 근거'),e('p','A-102 평면 및 A-301·304 단면에서 기존 모델 하부 슬래브·구조 외벽·상부 관리층 바닥을 분리합니다. A-301의 저류조 바닥 F.L. EL45.43과 B1 F.L. EL48.60을 기준으로 검토합니다.'));
+const grid=e('div',null,'p128cards');
+for(const [title,val,desc] of [['하부 슬래브','EL45.02~45.43','기존 모델 두께 후보 0.41m'],['하부 외벽','EL45.43~48.37','기존 모델 구조 높이 2.94m · 벽 두께 후보'],['상부 관리층 바닥','EL48.37~48.60','기존 모델 구조 두께 후보 0.23m'],['2017 시운전 저장 용량','300 TON','개별 저류조·저장조 배분 불가']]){const c=e('div',null,'p128card');c.append(e('small',title),e('h3',val),e('p',desc,'muted'));grid.append(c)}lower.append(grid,e('p','하부 형상은 건축 구조 참조이며 V-301/V-302 개별 탱크 외곽·유효 용량·연결 배관과 동일하다고 판단하지 않습니다.','p128warn'));
+const r=e('div',null,'p128row');r.append(b('상부 바닥 제외 · 하부 구조 3D',()=>open('rainlower134')),b('관리층 및 기존 참조 포함',()=>open('rainarea')),b('우수 설비 관리 관계도',()=>window.eco116.go('rain','')));lower.append(r);
+lower.append(e('h3','M-701~716 자동제어 원본 명시사항'),e('p','우수 인입 배관의 FS(액체 유동 스위치) 검출 → 일정시간 경과 → BV(차단밸브) 열림 → 우수 인입. 설계 관제 항목은 우수조 수위·고저수위 경보, 유체 흐름, 밸브 OPEN/CLOSE 상태입니다.'),e('p','장비 설계상 자체 서버 및 BACnet 또는 Modbus 연계 요구가 명시되어 있습니다. 실제 설치·프로토콜·가동상태·지연시간은 현장 확인이 필요합니다. 제어 기능을 제공하는 화면이 아닙니다.','p128warn'));
+const shortcuts=e('div',null,'p128row');shortcuts.append(b('B1 위생배관 3D 바로가기',()=>open('wc134')),b('저류조 하부 구조',()=>open('rainlower134')),b('추가 정합 근거',()=>{window.eco83.tab('cad');panel.scrollIntoView({block:'start'})}));pipe.insertBefore(shortcuts,pipe.children[1]||null);
+const nav=e('div',null,'p128row');nav.append(b('B1 위생배관 3D',()=>open('wc134')),b('저류조 구조·제어 근거',()=>{window.eco83.tab('cad');lower.scrollIntoView({block:'start'})}));$('pipeRegister128').insertBefore(nav,$('pipeRegister128').children[2]||null);
+const info=e('div',null,'p128in');info.hidden=true;$('inspectInfo86').append(info);let last='';const old=updateInspect86;updateInspect86=function(){old();const o=visible.find(o=>o.id===selected),id=o?.id||'';if(id===last)return;last=id;info.replaceChildren();info.hidden=true;const a=window.eco134.ids.get(id);if(!a)return;info.hidden=false;info.append(e('strong','원 CAD 선형 근거 · '+a.k+' / FID '+a.fid),e('p',o.reviewAction),b('M-309~310 정합 근거',()=>{window.eco83.tab('cad');panel.scrollIntoView({block:'start'})}),b('M-301 계통도',()=>window.eco133.go()))};
+const q=new URLSearchParams(location.search);if(q.get('view')==='rain-structure')open('rainlower134');else if(q.get('view')==='hygiene-b1')open('wccontext134');
+})();
