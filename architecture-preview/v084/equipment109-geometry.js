@@ -55,7 +55,26 @@ function make(kind,w=1,d=1,h=1,color=[.57,.64,.67],x=0,y=0,z=0){
  function hydrant(){box(0,0,.06,.98,.94,.94,c);box(0,-.48,.12,.9,.035,.84,light);box(0,-.499,.55,.58,.002,.20,c);box(.35,-.50,.34,.055,.005,.10,dark)}
  function exitLamp(){box(0,0,.12,.98,.96,.76,steel);box(0,-.49,.19,.85,.025,.62,c);box(0,-.507,.45,.61,.008,.10,light)}
  function callpoint(){box(0,0,.06,.96,.94,.86,c);cyl('y',0,-.50,.54,.22,.20,.05,light);cyl('y',0,-.55,.54,.13,.12,.025,dark)}
- ({capacitor,sprUp:()=>sprinkler(true),sprDown:()=>sprinkler(false),sprBoth:()=>sprinkler(true,true),extinguisher,heatDetector:()=>detector(false),smokeDetector:()=>detector(true),hydrant,exitLamp,callpoint,verticalTank,rectTank,erv,wallHeater,standHeater,centrifugal,jetFan,filterUnit,meter,dehumidifier,screenUnit,pump:horiz,jockey,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
+
+ // V1.24 independent design-reference shapes. No installed dimensions or locations inferred.
+ function cassette(n){box(0,0,.26,.90,.89,.68,c);box(0,0,.06,1,1,.20,light);box(0,0,.035,.60,.51,.025,dark);for(let i=0;i<7;i++)box(-.25+i*.083,0,.012,.018,.49,.024,steel);
+   const slot=(a,b,s,t)=>{box(a,b,.015,s,t,.04,dark);box(a,b,.005,s*.92,t*.24,.018,steel)};
+   slot(0,-.39,.78,.12);if(n>=2)slot(0,.39,.78,.12);if(n===4){slot(-.40,0,.12,.65);slot(.40,0,.12,.65)}}
+ function ducted(){box(0,0,.18,.76,.68,.73,c);box(0,-.38,.27,.72,.08,.54,steel);box(0,.38,.27,.72,.08,.54,steel);for(const y of [-.44,.44]){box(0,y,.35,.61,.10,.40,dark);for(let i=0;i<5;i++)box(-.24+i*.12,y,.36,.03,.12,.37,light)}box(.35,0,.37,.08,.38,.33,light);for(const x of [-.34,.34])box(x,0,.06,.08,.65,.12,steel)}
+ function ductProbe(){box(0,0,.62,.86,.82,.36,c);box(0,-.43,.70,.65,.02,.20,light);cyl('z',0,0,.07,.08,.10,.55,steel);cyl('z',0,0,.015,.075,.09,.08,dark)}
+ function ambientSensor(){box(0,0,.10,.91,.88,.82,c);box(0,-.46,.20,.80,.04,.65,light);for(let i=0;i<5;i++)box(0,-.49,.29+i*.09,.61,.015,.03,dark)}
+ function ductSmoke(){box(0,0,.18,.90,.87,.74,c);box(0,-.45,.34,.47,.035,.37,light);for(const x of [-.24,.24])cyl('z',x,0,.02,.06,.10,.17,steel);box(.31,-.47,.62,.08,.02,.10,gold)}
+ function pressureSwitch(){box(0,0,.21,.85,.80,.73,c);box(0,-.42,.34,.73,.04,.45,light);for(const x of [-.22,.22])cyl('z',x,0,.015,.085,.10,.20,steel,.5);box(.30,-.45,.72,.12,.025,.08,dark)}
+ function actuator(){box(0,0,.10,.91,.86,.75,c);box(0,0,.85,.70,.70,.06,steel);cyl('z',.18,0,.91,.17,.19,.08,dark,.45);box(-.28,-.45,.31,.18,.035,.24,light)}
+ function flowSwitch(){box(0,0,.45,.80,.78,.50,c);cyl('z',0,0,.03,.12,.12,.42,steel);box(0,-.41,.58,.52,.03,.18,light);box(.08,0,.02,.14,.15,.12,dark)}
+ function levelController(){box(0,0,.04,.93,.90,.91,c);box(0,-.47,.13,.82,.04,.72,light);box(0,-.495,.50,.64,.009,.25,dark);for(const x of [-.20,0,.20])box(x,-.494,.25,.10,.009,.10,steel)}
+ function solenoid(){cyl('x',-.48,0,.29,.23,.24,.96,steel,.5);box(0,0,.18,.39,.59,.30,c);box(0,0,.48,.33,.43,.42,dark);box(.17,0,.60,.18,.27,.18,steel)}
+ function controlValve(){cyl('x',-.48,0,.30,.25,.25,.96,steel,.56);cyl('z',0,0,.12,.29,.38,.41,c);cyl('z',0,0,.53,.11,.15,.17,steel);cyl('z',0,0,.70,.26,.32,.18,steel);box(0,0,.88,.10,.22,.09,dark)}
+ function butterfly(){cyl('y',0,-.40,.38,.43,.34,.80,steel,.65);box(0,0,.40,.08,.12,.29,c);cyl('z',0,0,.71,.10,.14,.12,steel);box(0,0,.83,.65,.27,.13,dark)}
+ function controlConsole(){box(0,0,.05,.91,.86,.54,c);box(0,0,.59,.98,.90,.08,steel);box(0,.20,.67,.85,.15,.28,dark);box(0,.108,.70,.72,.025,.20,light);box(-.18,-.20,.665,.45,.32,.03,dark)}
+ function rack(){base();box(0,0,.09,.94,.92,.90,c);box(0,-.47,.12,.85,.035,.84,dark);for(let i=0;i<6;i++)box(0,-.49,.18+i*.12,.74,.02,.025,steel);box(.37,-.50,.46,.045,.008,.13,light)}
+ function reel(){box(0,0,.85,.52,.67,.13,steel);box(0,0,.73,.21,.38,.12,steel);cyl('y',0,-.38,.40,.39,.35,.76,c);for(const y of [-.40,.38])cyl('y',0,y,.40,.42,.38,.02,steel);box(0,0,.015,.13,.15,.12,dark)}
+ ({cassette1:()=>cassette(1),cassette2:()=>cassette(2),cassette4:()=>cassette(4),ducted,ductProbe,ambientSensor,ductSmoke,pressureSwitch,actuator,flowSwitch,levelController,solenoid,controlValve,butterfly,controlConsole,rack,reel,capacitor,sprUp:()=>sprinkler(true),sprDown:()=>sprinkler(false),sprBoth:()=>sprinkler(true,true),extinguisher,heatDetector:()=>detector(false),smokeDetector:()=>detector(true),hydrant,exitLamp,callpoint,verticalTank,rectTank,erv,wallHeater,standHeater,centrifugal,jetFan,filterUnit,meter,dehumidifier,screenUnit,pump:horiz,jockey,booster,submerged,cabinet:()=>cabinet(false),mcc:()=>cabinet(true),outdoor,ahu,generator,transformer,switchgear,fan}[kind]||(()=>cabinet(false)))();
  return {v:new Float32Array(v),ind:new Uint16Array(ind),parts};
 }
 window.eco109Mesh={make};
