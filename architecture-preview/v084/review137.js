@@ -1,0 +1,21 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id),e=(t,v,c)=>{const n=document.createElement(t);if(v!=null)n.textContent=v;if(c)n.className=c;return n},b=(t,fn)=>{const n=e('button',t);n.type='button';n.onclick=fn;return n};
+const rows=window.eco137Data,pipe=window.eco128;if(!rows||!pipe||!$('rain136'))return;
+const panel=e('section',null,'p128');panel.id='a102review137';$('rain136').after(panel);
+const cfg={'cad-a102-sump':'sump137','cad-a102-room':'power137','cad-a102-tank':'tank137'};
+const byId=new Map(rows.map(r=>[r.id,r])),byAsset=new Map(rows.filter(r=>r.asset).map(r=>[r.asset,r]));
+function open(){window.eco83.tab('cad');panel.scrollIntoView({block:'start'})}
+function show(r){if(typeof r==='string')r=byId.get(r)||byAsset.get(r);if(!r)return;pipe.apply(cfg[r.layer],'B1');if(visible.some(o=>o.id===r.id)){selectObject(r.id);draw();$('scene').scrollIntoView({block:'center'})}}
+panel.append(e('h2','A-102 집수정·전력실 위치 정합'),e('p','원본 도면의 지시선 끝점 및 집수정 X 기호를 기존 건축 모델에 상대 정합했습니다. 도면 규격·공간 지시점·대안 외곽을 구분합니다.'),e('p','실제 시공·수량·연결은 미확정입니다. 집수정의 평면·깊이는 설계 치수, 표시 Z 및 벽 두께는 시각화용입니다.','p128warn'));
+const cards=e('div',null,'p128cards');for(const r of rows){const c=e('div',null,'p128card');c.append(e('h3',r.name),e('p',r.source,'muted'),e('p',r.note),b('3D 참조 보기',()=>show(r)));if(r.asset)c.append(b('설계 관리카드',()=>window.eco120?.go(r.asset)));if(r.layer==='cad-a102-sump')c.append(b('배수 계통 관계도',()=>window.eco116?.go('drain')));cards.append(c)}panel.append(cards);
+const qb=e('div',null,'p128row');qb.append(b('집수정 설계 외형 2개',()=>pipe.apply('sump137','B1')),b('B116·B117 공간 지시점',()=>pipe.apply('power137','B1')),b('저수조 대안 외곽',()=>pipe.apply('tank137','B1')),b('전체 A-102 참조',()=>pipe.apply('a102all137','B1')));panel.append(qb);
+const pending=e('details');pending.append(e('summary','펌프·송풍기·전력장비의 위치 보류 항목'),e('p','P-104 PIT 배수펌프 및 P-105 승강기 PIT 배수펌프는 A-102 집수정과의 직접 대응이 확인되지 않아 개별 장비를 설치하지 않았습니다. SF-101·EF-101(기계실), SF-102·EF-102(전기실)도 공간만 확인되며 개별 장비 좌표는 아직 미확정입니다.'));for(const id of ['P-104','P-105','SF-101','EF-101','SF-102','EF-102','TR-E201','GEN-E201'])pending.append(b(id+' 관리카드',()=>window.eco120?.go(id)));panel.append(pending);
+const leg=e('section',null,'p128');leg.id='legend137';panel.after(leg);
+leg.append(e('h2','M-002 위생·가스배관 범례 · 재질 근거'),e('p','M-001~2 DWG 범례 원문에서 확인한 기호와 배관 명칭입니다. M-301 계통도의 레이어명과 범례 기호가 반드시 동일한 것은 아닙니다. 재질은 설계 문구이며 실제 관 재질·관경을 의미하지 않습니다.'));
+const tbl=e('table');tbl.style.cssText='width:100%;border-collapse:collapse;font-size:.9rem';const tr=(cells,header=false)=>{const t=e('tr');for(const v of cells){const c=e(header?'th':'td');c.style.cssText='text-align:left;border-bottom:1px solid #d8e1e9;padding:7px;vertical-align:top';if(typeof v==='string')c.textContent=v;else c.append(v);t.append(c)}return t};tbl.append(tr(['기호','범례 명칭','설계 재질·참조','열람'],true));
+const L=[['D','배수관','D·S 인접 재질 표기: PVC 저소음관 / 지하 횡주관 PPF','D'],['S','오수관','D·S 인접 재질 표기; 개별 배관 대응 확인 필요','S'],['V','통기관','PVC (VG2)','V'],['ED','장비 배수관','PVC (VG1)',''],['PD','펌핑 배수관','STS관 (KSD-3576)',''],['G','가스관','옥외 매립 PEM KSM-3514 / 입상 가스용 탄소강관 KSD-3631','GAS'],['—','급수·급탕·환탕관','옥외매립·펌프실·피트·입상 STS 관련 문구 확인; 행별 적용 범위 재확인','']];
+for(const [sym,n,mat,k] of L)tbl.append(tr([sym,n,mat,k?b('M-301',()=>{window.eco133.selectLayer(k);window.eco133.go()}):'문자/범례 근거']));leg.append(tbl,e('p','PD·ED는 범례 기호 확인에 그치며 M-301의 PW·WATER·VALVE 등 미분류 레이어에 임의 지정하지 않습니다.','p128warn'));
+const a=e('div',null,'p128row');a.append(b('A-102 집수정·전력실 정합',open),b('M-002 배관 범례',()=>{window.eco83.tab('cad');leg.scrollIntoView({block:'start'})}));$('pipe128').insertBefore(a,$('pipe128').children[1]||null);
+const info=e('div',null,'p128in');info.hidden=true;$('inspectInfo86').append(info);let last=null,prev=updateInspect86;updateInspect86=function(){prev();const r=byId.get(selected);if((r?.id||'')===last)return;last=r?.id||'';info.replaceChildren();info.hidden=!r;if(r){info.append(e('strong','A-102 설계 근거 · '+r.name),e('p',r.note),b('도면 근거 확인',open));if(r.asset)info.append(b('설계 관리카드',()=>window.eco120?.go(r.asset)));else info.append(b('배수 계통 관계도',()=>window.eco116?.go('drain')))}};
+window.eco137={open,show,byAsset,byId};if(new URLSearchParams(location.search).get('view')==='a102-review')open();
+})();
