@@ -62,8 +62,8 @@ function populate(){const prev=choose.value;choose.replaceChildren();opt(choose,
 function selection(){go.disabled=!choose.value;const r=registry.get(choose.value);detail.textContent=r?floorText[r.o.floor]+' · '+r.name+' · '+r.status+' · '+r.source+(r.design&&r.design!==r.name?' / 설계명: '+r.design:''):''}
 function focus(){const r=registry.get(choose.value);if(!r)return;chosen=r.key;if(scope!==r.o.floor&&!(scope==='WOOD'&&r.key==='3F::roof-activity')){const b=[...$('floors').children].find(b=>b.value===r.o.floor);if(b)b.click();else setScope(r.o.floor)}
  if(mode.value==='off')mode.value='auto';
- target=[r.base[0],r.base[1],r.base[2]+1+offset(r.o)];span=Math.max(11,Math.min(36,Math.hypot(r.o.box[3]-r.o.box[0],r.o.box[4]-r.o.box[1])+3));zoom=1;el=Math.PI/2;az=0;
- populate();choose.value=r.key;selection();draw();
+ target=[r.base[0],r.base[1],r.base[2]+1+offset(r.o)];span=Math.max(11,Math.min(36,Math.hypot(r.o.box[3]-r.o.box[0],r.o.box[4]-r.o.box[1])+3));zoom=1;
+ populate();choose.value=r.key;selection();draw();window.dispatchEvent(new CustomEvent('eco:room-selected',{detail:r.key}));
 }
 function render(a){
  if(lastScope!==scope){populate();selection()}
@@ -87,6 +87,6 @@ function render(a){
 }
 choose.onchange=selection;q.oninput=()=>{populate();selection()};q.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)focus()};go.onclick=focus;mode.onchange=()=>draw();
 const orig=renderLabels86;renderLabels86=function(a){orig(a);render(a)};
-window.eco143={rooms:()=>entries.map(r=>({key:r.key,name:r.name,source:r.source,field:r.current,point:r.base})),visible:()=>shownCount};
+window.eco143={rooms:()=>entries.map(r=>({key:r.key,name:r.name,source:r.source,field:r.current,point:r.base,design:r.design,floor:r.o.floor})),focus:key=>{const r=registry.get(key);if(!r)return false;q.value=r.name;populate();choose.value=key;selection();focus();$('scene').scrollIntoView({block:'center'});return true},selected:()=>chosen,visible:()=>shownCount};
 populate();selection();draw();
 })();
