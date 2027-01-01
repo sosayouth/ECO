@@ -32,9 +32,12 @@ function asset(r){const id=txt(r.id).toUpperCase(),n=txt(r.name)+' '+txt(r.kind)
  return pick('unclassified','review');
 }
 function object(o){const l=txt(o.layer),g=txt(o.group),n=txt(o.name),src=txt(o.src);
+ if(l==='sys-pump-label')return pick('fire','hydrant');
+ if(l==='sys-control-label')return pick('mech','control');
+ if(l==='sys-mep-label'){const a=asset({name:n,source:src,kind:'기계'});return a.d==='unclassified'?pick('mech','review'):a}
  if(/^pv-/.test(l)||g==='PV_RF')return pick('elec','solar');
  if(/^fs-|^equip-fire|^sys-fire-label/.test(l)||g.startsWith('FIRE_')){
- if(/spr/.test(l))return pick('fire','spr');if(/hydrant/.test(l))return pick('fire','hydrant');if(/extinguisher|escape/.test(l))return pick('fire','ext');if(/smoke|heat|alarm/.test(l))return pick('fire','detect');if(/exit|emergency-light/.test(l))return pick('fire','exit');if(/broadcast|visual/.test(l))return pick('fire','broadcast');return asset({name:n,kind:'소방',source:src})}
+ if(/spr/.test(l)||l==='fs-valve')return pick('fire','spr');if(/hydrant/.test(l))return pick('fire','hydrant');if(/extinguisher|escape/.test(l))return pick('fire','ext');if(/smoke|heat|alarm/.test(l))return pick('fire','detect');if(/exit|emergency-light/.test(l))return pick('fire','exit');if(/broadcast|visual/.test(l))return pick('fire','broadcast');const a=asset({name:n,kind:'소방',source:src});return a.d==='fire'?a:pick('fire','review')}
  if(/^el-|^equip-electric|^sys-panel-label|^cad-a102-room|^cad-ground/.test(l)||g.startsWith('ELECTRIC_')){
  if(/ground/.test(l))return pick('elec','ground');if(/light/.test(l))return pick('elec','lighting');if(/outlet/.test(l))return pick('elec','outlet');if(/tray|feeder|panel|power|cad-a102-room/.test(l))return pick('elec','power');const a=asset({name:n,kind:'전기',source:src});return a.d==='elec'?a:pick('elec','review')}
  if(/^cad-water-unknown/.test(l))return pick('mech','review');
@@ -50,10 +53,12 @@ function object(o){const l=txt(o.layer),g=txt(o.group),n=txt(o.name),src=txt(o.s
  if(/^(floor|roof|parapet|b1-ceiling)$/.test(l))return pick('arch','floor');
  if(/^(door|window|opening|facade)(?:$|-)/.test(l))return pick('arch','openings');
  if(/^(stair|railing|external-access)$/.test(l))return pick('arch','access');
- if(/^(land-|site-)/.test(l)||g==='SITE'||g==='ACCESS')return pick('arch','site');
+ if(/^(land-|site-|civil-)/.test(l)||g==='SITE'||g==='ACCESS')return pick('arch','site');
  if(/^(other|woodlab-boundary-review)$/.test(l))return pick('arch','structure');
+ if(g.startsWith('CADHVAC_')||g.startsWith('HVAC_')||g.startsWith('RADIANT_'))return pick('mech','review');
  return pick('unclassified','review');
 }
 const find=(d,t)=>catalog.find(x=>x.id===d)?.topics.find(x=>x[0]===t),match=(r,d,t)=>r.d===d&&(!t||r.t===t),label=(d,t)=>find(d,t)?.[1]||catalog.find(x=>x.id===d)?.name||'전체';
 window.ecoTax140={catalog,asset,object,match,label,find};
 })();
+
