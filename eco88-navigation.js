@@ -7,7 +7,7 @@ for(const el of document.querySelectorAll('.eco88-sidebar')){
 const btn=el.querySelector('.eco88-toggle'),nav=el.querySelector('.portal-nav');if(!btn||!nav)continue;
 const inner=nav.querySelector('.nav-inner')||nav,links=new Map();for(const a of inner.querySelectorAll('a')){const k=key(a);if(k&&!links.has(k))links.set(k,a)}
 if(!links.has('safety')){const a=document.createElement('a');a.href=new URL('safety.html',base).href;a.dataset.safety100='';links.set('safety',a)}
-if(links.has('asset')){links.get('asset').remove();links.delete('asset')}if(links.has('viewer'))links.get('viewer').href=new URL('architecture-preview/v084/?v=1440&view=building',base).href;
+if(links.has('asset')){links.get('asset').remove();links.delete('asset')}if(links.has('viewer'))links.get('viewer').href=new URL('architecture-preview/v084/?v=1450&view=building',base).href;
 const known=sections.filter(([k])=>links.has(k));for(const [k,label,icon]of known)linkLabel(links.get(k),label,icon);
 const group=(label,keys)=>{const g=document.createElement('div');g.className='eco102-group';g.setAttribute('role','group');g.setAttribute('aria-label',label);const h=document.createElement('div');h.className='eco102-group-title';h.textContent=label;g.append(h);for(const k of keys)if(links.has(k))g.append(links.get(k));return g};
 if(links.has('home'))inner.append(links.get('home'));
