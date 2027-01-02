@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {LibreDwg,Dwg_File_Type} from './package/dist/libredwg-web.js';
+const lib=await LibreDwg.create(path.resolve('package/wasm')+'/');
+const input=process.argv[2], output=process.argv[3];
+const buf=fs.readFileSync(input);const data=lib.dwg_read_data(new Uint8Array(buf),Dwg_File_Type.DWG);
+if(!data) throw new Error('No DWG handle');
+const db=lib.convert(data);
+console.log('keys',Object.keys(db),'entities',db.entities?.length,'tables',Object.keys(db.tables||{}),'blocks',Object.keys(db.blocks||{}).length);
+fs.writeFileSync(output,JSON.stringify(db,(_k,v)=>typeof v==='bigint'?v.toString():v));
+lib.dwg_free(data);
