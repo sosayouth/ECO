@@ -69,6 +69,7 @@ const typeGroups145=[
 const candidate145=new Map();
 for(const g of typeGroups145)for(const id of g.cards){let refs=g.refs;
  if(g.id==='erv'){const band=id==='ERV-101'||id==='ERV-102'?'350-500':'800-1000';const fs=id==='ERV-101'?['B1','4F']:id==='ERV-102'?['2F','4F']:id==='ERV-104'?['B1','1F']:['B1','1F','2F','3F','4F'];refs=refs.filter(r=>!matched145.has(r)&&by.get(r).name.includes(band)&&fs.includes(by.get(r).floor))}
+ if(g.id==='sump'&&id==='P-105')refs=refs.filter(r=>r!=='CAD166-A101-PIT-SUMP1000');
  if(g.id==='level')refs=refs.filter(r=>id.includes('LIC')?by.get(r).name.startsWith('LIC ·'):by.get(r).name.startsWith('LS-1 ·'));
  if(refs.length)candidate145.set(id,{group:g,refs});
 }
