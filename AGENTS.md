@@ -6,7 +6,7 @@
 
 Google Drive 공식 인수인계 문서: https://docs.google.com/document/d/12y4twqRoMF42PeHIc05oUapgd8jEbh7q9jW3i6Q8yjY/edit . 모든 CAD 후속 개발 시작 시 이 문서의 해당 도면 이력과 본 AGENTS.md를 먼저 확인한다. V0.76 성공 판독기는 **LibreDWG WASM**이며 GDAL/libopencad가 아니다. V0.76(13 DWG/1,954개, M102/M108 45/45 좌표 대응), V0.77(1,756개), V0.80(27 DWG/3,070개) 개발 패키지의 재현 스크립트와 의존성·버전을 복원한다. 기존 성공 도면 1개에서 동일 엔티티/핸들/레이어 및 좌표 대조가 검증되기 전에는 누락 도면을 다시 판독하거나 메뉴·객체를 반복 생성하지 않는다. 과거 M302의 LibreDWG 경고 64 기록은 부분 판독이며 완전성 보장 아님. 기존 환경에서 재현 불가 또는 특정 도면 판독 실패가 확인된 경우에만 정확한 원인과 해결 조건을 한 번 보고한다. V1.72에서 환경 복원 성공. 다음 작업은 재현이 아니라 원본 신규 배치 연속 진행이다. 지침 갱신은 신규 3D 배치 실적으로 집계하지 않는다.
 
-최신 개발 기준 V1.72: M-302 배수·오수·통기 CAD 선분 63개를 기존 그룹에 추가(B1 46, 2F 17, 총 원본 선분 길이 184.59m). 기존 V1.71 3F 공사 평면 참고 도시가스 유지. 원본·운영 DB 미변경. 이전 개발 결과 전체를 재생성하지 않는다.
+최신 개발 기준 V1.72: M-302 배수·오수·통기 CAD 선분 63개를 기존 그룹에 추가(B1 46, 2F 17, 총 원본 선분 길이 184.59m). 기존 V1.71 3F 공사 평면 참고 도시가스 유지. 실서비스 V1.72 로드, B1 기계 단독에서 CAD172-M302-B5935 검색·선택·명칭 및 도면 근거 확인. 원본·운영 DB 미변경. 이전 개발 결과 전체를 재생성하지 않는다.
 ### 재현 고정 (2027-01-02)
 - V0.76 CAD_review_bundle.zip의 decode.mjs를 복원(보관 위치 ChatGPT Library, libfile_f7ddbe6231f88191bd3010368b4eb850). 저장소 tools/cad/decode.mjs 동일 코드. 빈 작업 폴더에서 npm pack @mlightcad/libredwg-web@0.10.2 --ignore-scripts --fetch-retries=0 --fetch-timeout=30000; tar -xzf mlightcad-libredwg-web-0.10.2.tgz; node --max-old-space-size=6144 decode.mjs INPUT.dwg OUTPUT.json. npm archive SHA256 fc1d187d7eb51092696ec3db70af9a363d54dc89e1e18f14986b6f74917a1b18. 원본과 변환 파일은 로컬/비공개 저장.
 - 기존 M009 4430 엔티티/29 레이어, M210~214 96536/26 레이어 동일 유형별 집계, 과거 63개 핸들·종류·레이어와 24개 INSERT 좌표 일치(최대 0.000060m). 이 결과를 재현 관문 통과 근거로 재사용. 의존성 버전이 변경된 경우만 재검증.

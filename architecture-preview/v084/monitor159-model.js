@@ -33,9 +33,9 @@ const typeGroups145=[
  {"id": "radpanel", "name": "복사냉난방 천장 패널", "disc": "mech", "layers": ["cad-rad-panel", "cad-rad-passive"], "keys": "복사 패널 냉난방 천장 수동 패널", "cards": [], "kind": "design"},
 
  {id:'wc1-review',name:'WC-1 양변기 · 일람표 코드 불일치',disc:'mech',layer:'cad-water-fixture-unmatched',keys:'WC-1 양변기 화장실 누락 정합',cards:[],kind:'design',note:'M309 명칭·접속점 6개. M003 개별 코드 없음 · 수량 합산 금지'},
- {id:'sewer',name:'오수 배관 (S)',disc:'mech',layer:'cad-water-sewer',keys:'오수 하수 오수관 하수관 배관 위생',cards:[],kind:'design'},
- {id:'drain',name:'배수 배관 (D)',disc:'mech',layer:'cad-water-drain',keys:'배수관 배수 배관 위생',cards:[],kind:'design'},
- {id:'ventpipe',name:'통기 배관 (V)',disc:'mech',layer:'cad-water-vent',keys:'통기 배관 통기관',cards:[],kind:'design'},
+ {id:'sewer',name:'오수 배관 (S)',disc:'mech',layer:'cad-water-sewer',keys:'오수 하수 오수관 하수관 배관 위생 M302 M-302',cards:[],kind:'design'},
+ {id:'drain',name:'배수 배관 (D)',disc:'mech',layer:'cad-water-drain',keys:'배수관 배수 배관 위생 M302 M-302',cards:[],kind:'design'},
+ {id:'ventpipe',name:'통기 배관 (V)',disc:'mech',layer:'cad-water-vent',keys:'통기 배관 통기관 M302 M-302',cards:[],kind:'design'},
  {id:'waterunknown',name:'급수·급탕 여부 미확정 선형',disc:'mech',layers:['cad-water-unknown-a','cad-water-unknown-b'],keys:'상수 상수관 급수 급탕 배관 미분류',cards:[],kind:'candidate',note:'M309 미분류 레이어 - 및 -- · 급수·급탕으로 확정하지 않음'},
  {id:'gas2018',name:'3층 도시가스 배관 · 2018 공사 평면 참고',disc:'mech',layer:'cad-gas-2018',keys:'도시가스 가스관 가스배관 SPPG 50A 3층 옥외 2018 연장',cards:[],kind:'candidate',note:'공사 계통도 내 평면 표시 구간만 상대 XY 대조 · 실측/연결/표고 미확정'},
  {id:'rainpipe',name:'빗물 이용 배관 (R) 후보',disc:'mech',layer:'cad-water-reuse',keys:'우수 우수관 빗물 배관 저류 저장조',cards:[],kind:'candidate'},

@@ -42,7 +42,9 @@ const defs=[
  {id:'radiant',name:'복사냉난방 배관',color:'#b57723',layers:['cad-rad-pipe','cad-rad-riser','cad-rad-floor','cad-rad-ceiling-pipe'],system:'radiant',src:'기존 복사냉난방 CAD 층별 판독',note:'배관·바닥코일·천장 배관·입상관 참고. 실제 높이와 물리 연결 미확정.'}
 ];
 const byId=new Map(defs.map(d=>[d.id,d]));
-for(const d of defs){d.refs=new Set((d.cards||[]).flatMap(id=>spec.get(id)?.anchors||[]));for(const id of d.refs129||[])d.refs.add(id);d.test=o=>(d.layers||[]).includes(o.layer)||d.refs.has(o.id)||!!d.test129?.(o)}
+defs.push({id:'m302',name:'M-302 위생배관 평면 · B1·2F',color:'#397383',layers:[],test129:o=>o.id.startsWith('CAD172-M302-'),sourceSection:'sources',src:'M-302 / M-001~002 / A107 공통 축선',note:'신규 63개 설계 선분(배수·오수·통기). XY 정합, 표시용 높이·직경. 실제 관경 및 연결 미확정.'});
+const m309Only=new Set(['sewer','all135','wc134','wccontext134','drain134','vent134','reuse134','unknown135']);
+for(const d of defs){d.refs=new Set((d.cards||[]).flatMap(id=>spec.get(id)?.anchors||[]));for(const id of d.refs129||[])d.refs.add(id);d.test=o=>!(m309Only.has(d.id)&&o.id.startsWith('CAD172-M302-'))&&((d.layers||[]).includes(o.layer)||d.refs.has(o.id)||!!d.test129?.(o))}
 const rain=['V-301','V-302','RT-101','M-101','M-102','M-103','M-104','M-105','RP-101A/B','RP-102A/B','RP-103A/B','RP-104'];
 const sources=[
  ['환기설비','M-009 확대덕트 평면도 / M-201 계통도','급기·배기 명칭 5개 XY 상대 정합','ventctx138','SA·EA 블록 내부 좌표 90개: 배치 변환 미확정'],
@@ -51,7 +53,7 @@ const sources=[
  ['옥외 오수','C-013 오수계획평면도 / C-014 오수종단면도','DWG 원본 확보 / 변환 대기','sewer','2013 DWG → DXF 변환 후 평면·종단 좌표, 관경, 관저고'],
  ['옥외 급수','C-015 급수계획평면도','DWG 원본 확보 / 변환 대기','mains','2013 DWG → DXF 변환 후 건물 인입부·관경·매설 깊이'],
  ['배수구조물','C-016~021 배수구조물도','원본 목록 확보',null,'맨홀·집수정·배수 구조물 위치 정합'],
- ['위생·가스','M-301 계통도 / M-302~308 위생배관 평면도 / M-309~310 확대도','M-301 선형 345개 / 문자 52개 / M-309~310 B1 XY 247개 + M-302 B1·2F 신규 63선분 (설계 참고)','wc134','M-302 1F·기타 층 및 옥외 M-007 배관 레이어, 실제 관경·Z'],
+ ['위생·가스','M-301 계통도 / M-302~308 위생배관 평면도 / M-309~310 확대도','M-301 선형 345개 / 문자 52개 / M-309~310 B1 XY 247개 + M-302 B1·2F 신규 63선분 (설계 참고)','m302','M-302 1F·기타 층 및 옥외 M-007 배관 레이어, 실제 관경·Z'],
  ['빗물이용시설','M-501~503 빗물이용시설 평면도·계통·단면','설계 카드 / 건축 하부 구조 / 자동제어 근거','rainlower134','저류조·저장조 개별 외곽, 위치·높이, 연결관'],
  ['저수조 상세','M-801~802 저수조 상세도 / M003 장비일람표','M-801 상세 사양 및 기존 3D 참조','water','실제 외곽·구획·접속 및 실물 사양 대조'],
  ['소방 기계','MF-003 계통도 / MF-004 소화펌프 확대 / MF-005~009 층별 / MF-010~011 상세도','일부 XY 표시','spr','관경·층별 배관·입상부·실제 Z']
