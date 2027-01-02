@@ -3,8 +3,8 @@ const $=id=>document.getElementById(id),e=(t,v,c)=>{const n=document.createEleme
 const cad=$('source133'),pipe=$('pipe128');if(!cad||!pipe||!window.eco134||!window.eco128)return;
 const panel=e('section',null,'p128');panel.id='review134';cad.after(panel);
 const open=k=>window.eco128.apply(k,'B1');
-panel.append(e('h2','지하 1층 화장실 입체 배관 · M-309~310'),e('p','준공 도면 압축본에서 확보한 확대배관 평면도-1의 원본 배관 선형을 건축 A-102 중앙 화장실 벽체와 비교했습니다. M-303(지하 1층) 연결 문자와 공간 배치를 대조한 설계 참고입니다.'),e('p','건축 벽체 기준 11개 X/Y 대응점, 원 CAD 1:1 평행이동. 최대 축별 잔차 약 0.076m. 실측 정확도·실제 설치 위치가 아닙니다. 표시 외경 70mm, 표시 Z -0.85m는 가상 높이입니다. 인접 코어 벽체 3개 면을 추가 대조했습니다. 범위 밖 13개 보류. 용도 미확정 -/--는 별도 열람.','p128warn'));
-const row=e('div',null,'p128row');row.append(b('분류 선형 140개',()=>open('wc134')),b('화장실·코어 벽·바닥 함께',()=>open('wccontext134')),b('배수 75개',()=>open('drain134')),b('오수 51개',()=>open('sewer')),b('통기 8개',()=>open('vent134')),b('우수이용 후보 6개',()=>open('reuse134')));panel.append(row);
+panel.append(e('h2','지하 1층 화장실 입체 배관 · M-309~310'),e('p','준공 도면 압축본에서 확보한 확대배관 평면도-1의 원본 배관 선형을 건축 A-102 중앙 화장실 벽체와 비교했습니다. M-303(지하 1층) 연결 문자와 공간 배치를 대조한 설계 참고입니다.'),e('p','건축 벽체 기준 11개 X/Y 대응점, 원 CAD 1:1 평행이동. 최대 축별 잔차 약 0.076m. 실측 정확도·실제 설치 위치가 아닙니다. 표시 외경 70mm, 표시 Z -0.85m는 가상 높이입니다. 인접 코어 벽체 3개 면을 추가 대조했습니다. 경계 통과 10개는 내부 구간만, 완전히 범위 밖인 3개는 2D 참고. 용도 미확정 -/--는 별도 열람.','p128warn'));
+const row=e('div',null,'p128row');row.append(b('분류 선형 149개',()=>open('wc134')),b('화장실·코어 벽·바닥 함께',()=>open('wccontext134')),b('배수 82개',()=>open('drain134')),b('오수 52개',()=>open('sewer')),b('통기 8개',()=>open('vent134')),b('우수이용 후보 7개',()=>open('reuse134')));panel.append(row);
 const lower=e('section',null,'p128');lower.id='rain134';panel.after(lower);
 lower.append(e('h2','빗물저류조 건축 하부 구조 및 제어 근거'),e('p','A-102 평면 및 A-301·304 단면에서 기존 모델 하부 슬래브·구조 외벽·상부 관리층 바닥을 분리합니다. A-301의 저류조 바닥 F.L. EL45.43과 B1 F.L. EL48.60을 기준으로 검토합니다.'));
 const grid=e('div',null,'p128cards');
