@@ -12,7 +12,7 @@ const defs=[
  {id:'power137',name:'전기실·발전기실 지시점 · B1',color:'#b88628',layers:['cad-a102-room'],sourceSection:'sources',src:'A-102 B116/B117 / E201',note:'도면 공간 지시점 2개. 실제 변압기·발전기 장비 위치 아님.'},
  {id:'tank137',name:'A-102 저수조 대안 외곽',color:'#338ca7',layers:['cad-a102-tank'],system:'water',sourceSection:'water',src:'A-102 62 Ton',note:'A-102 5×5m 설계 평면 대안. 기존 기계설비 저수조와 중복 수량으로 처리하지 않음.'},
  {id:'a102all137',name:'A-102 집수정·전력실·저수조',color:'#507685',layers:['cad-a102-sump','cad-a102-room','cad-a102-tank'],sourceSection:'sources',src:'A-102 / M003 / E201',note:'5개 설계 참고 객체; 탱크 대안 외곽 및 공간 지시점 포함. 실제 설비 수량 아님.'},
- {id:'rain',name:'우수 배관',color:'#1495ad',layers:[],sourceSection:'rain',src:'C-010~012 / M-501~503',note:'배관 자체 좌표 미정합. 빗물저류·저장 및 처리 설비와는 별도입니다.'},
+ {id:'rain',name:'옥외 우수 배관 · 좌표 미정합',color:'#1495ad',layers:[],sourceSection:'rain',src:'C-010~012 / M-501~503',note:'배관 자체 좌표 미정합. 빗물저류·저장 및 처리 설비와는 별도입니다.'},
  {id:'sewer',name:'오수 배관 · B1 화장실',color:'#7d33b3',layers:['cad-water-sewer'],sourceSection:'sources',src:'M-309~310 / C-013~014',note:'B1 화장실 확대도 52개 CAD 선형의 XY 참고. 옥외 오수·하수관 및 실제 높이·관경·접속 미정합.'},
  {id:'unknown135',name:'위생 미분류 선형 · B1',color:'#666d77',layers:['cad-water-unknown-a','cad-water-unknown-b'],sourceSection:'sources',src:'M-309~310 원 CAD - / --',note:'95개 원본 선형의 XY 참고. 용도·관경·설치 높이·실제 연결 미확정. 급수 배관으로 단정하지 않습니다.'},
  {id:'all135',name:'B1 확대도 전체 선형',color:'#397383',layers:['cad-water-drain','cad-water-sewer','cad-water-vent','cad-water-reuse','cad-water-unknown-a','cad-water-unknown-b'],sourceSection:'sources',src:'M-309~310 / A-102',note:'247개 원 CAD 선형: 분류 152개와 미분류 95개. 연결부 인접 13개 전체 원본 복원. 실제 관경·높이·접속 미확정.'},
@@ -23,7 +23,7 @@ const defs=[
  {id:'reuse134',name:'우수 재이용 배관 후보 · B1',color:'#20834d',layers:['cad-water-reuse'],sourceSection:'sources',src:'M-309~310',note:'R 문자 인접 원 CAD -R 레이어 7개 후보; 실제 연결 미확정.'},
  {id:'rainlabels136',name:'빗물저류·저장조 명칭 위치',color:'#16978d',layers:['cad-rain-label'],system:'rain',src:'A-102 건축 평면도',note:'도면 문자 중심 상대 위치 후보 2개. 실제 탱크의 위치·형상 아님.'},
  {id:'raincontext136',name:'빗물 하부 구조 + 명칭 위치',color:'#2168c4',layers:['cad-rain-label'],test129:o=>o.group==='B1'&&o.room==='rain'&&/rain-lower/.test(o.name),system:'rain',src:'A-102 / A-301 / A-304',note:'기존 하부 구조와 명칭 위치 후보. 개별 탱크 외곽·칸막이·연결관은 미정합.'},
- {id:'rainlower134',name:'저류조 하부 구조 · 상부 바닥 제외',color:'#159b9e',layers:[],test129:o=>o.group==='B1'&&o.room==='rain'&&/rain-lower/.test(o.name),system:'rain',src:'A-301 / A-304 / A-102',note:'하부 슬래브와 구조 외벽만 표시. 개별 V-301/V-302 탱크 형상이나 용량 아님.'},
+ {id:'rainlower134',name:'저류조 하부 구조 · 상부 바닥 제외',color:'#159b9e',layers:['cad-rain-partition'],test129:o=>o.group==='B1'&&o.room==='rain'&&/rain-lower/.test(o.name),system:'rain',src:'A-301 / A-304 / A-102',note:'하부 슬래브·구조 외벽과 M-502 구획벽 일부 표시. 개별 V-301/V-302 전체 외곽·용량 아님.'},
  {id:'mains',name:'상수·급수 배관',color:'#2868c7',layers:[],sourceSection:'sources',src:'C-015 / M-301~310',note:'배관 자체 좌표 미정합. 저수조·급수펌프 참조점과는 별도입니다.'},
  {id:'fireall',name:'소방 배관 전체',color:'#d13535',layers:['fs-spr-pipe','fs-hydrant-pipe'],system:'firewater',src:'MF-005~009',note:'스프링클러(적색)·소화전(주황) 등록 선형만 표시. 지상층은 원통형으로 표시하며 표시 외경 0.14m는 실제 관경이 아닙니다. 실제 연결·높이 미확정.'},
  {id:'dn50',name:'소화전 50A 설계 관경',color:'#b83d21',layers:[],hidden:true,system:'firewater',src:'MF-006~009 2017 준공 평면도',test129:o=>window.eco132?.known.get(o.id)?.dn===50,note:'준공 평면도 관경 표기와 직접 대응한 선형만 표시합니다. 표시 외경·설치 높이는 실제 값이 아닙니다.'},
@@ -41,21 +41,21 @@ const defs=[
  {id:'cool',name:'냉매·응축수 배관',color:'#008b9c',layers:['cad-hvac-refrigerant','cad-hvac-drain'],system:'hvac',src:'기존 냉난방 CAD 층별 판독',note:'기존 냉매·드레인 XY 선형. 급수·오수·빗물관과 별도입니다.'},
  {id:'radiant',name:'복사냉난방 배관',color:'#b57723',layers:['cad-rad-pipe','cad-rad-riser','cad-rad-floor','cad-rad-ceiling-pipe'],system:'radiant',src:'기존 복사냉난방 CAD 층별 판독',note:'배관·바닥코일·천장 배관·입상관 참고. 실제 높이와 물리 연결 미확정.'}
 ];
+defs.push({id:'m302',name:'M-302 위생·우수 후보 · 층별',color:'#397383',layers:[],test129:o=>/^CAD(?:172|174)-M302-/.test(o.id),sourceSection:'sources',src:'M-302 / M-001~002 / A107 공통 축선',note:'누적 87개 설계 배관 선형(기존 63 + 신규 24) 및 옥상 F-D 4개 기호. -R은 우수이용 후보. XY 정합, 표시용 높이·직경.'});
+defs.push({id:'rainplan173',name:'빗물처리실 · M-502·503 설계 배치',color:'#16879a',layers:['cad-rain-manhole','cad-rain-partition','cad-rain-equipment','cad-rain-pipe','el-rain-mcc-panel'],system:'rain',sourceSection:'rain',src:'M-502~503 / A-102·A-301·A-304',note:'누적 27개 설계 참고: 맨홀 4, 구획벽 1, 장비 위치·기호 7, 배관 선형 14, MCC 패널 1. 원본 XY 정합, 실제 높이·관경·접속 미확정.'});
 const byId=new Map(defs.map(d=>[d.id,d]));
-defs.push({id:'m302',name:'M-302 위생배관 평면 · B1·2F',color:'#397383',layers:[],test129:o=>o.id.startsWith('CAD172-M302-'),sourceSection:'sources',src:'M-302 / M-001~002 / A107 공통 축선',note:'신규 63개 설계 선분(배수·오수·통기). XY 정합, 표시용 높이·직경. 실제 관경 및 연결 미확정.'});
-defs.push({id:'rainplan173',name:'빗물처리실 · M-502·503 설계 배치',color:'#16879a',layers:['cad-rain-manhole','cad-rain-partition','cad-rain-equipment','cad-rain-pipe'],system:'rain',sourceSection:'rain',src:'M-502~503 / A-102·A-301·A-304',note:'18개 설계 참고: 맨홀 4, 구획벽 1, 장비 위치 6, 배관 선분 7. 원본 XY 정합, 실제 높이·관경·접속 미확정.'});
 const m309Only=new Set(['sewer','all135','wc134','wccontext134','drain134','vent134','reuse134','unknown135']);
-for(const d of defs){d.refs=new Set((d.cards||[]).flatMap(id=>spec.get(id)?.anchors||[]));for(const id of d.refs129||[])d.refs.add(id);d.test=o=>!(m309Only.has(d.id)&&o.id.startsWith('CAD172-M302-'))&&((d.layers||[]).includes(o.layer)||d.refs.has(o.id)||!!d.test129?.(o))}
+for(const d of defs){d.refs=new Set((d.cards||[]).flatMap(id=>spec.get(id)?.anchors||[]));for(const id of d.refs129||[])d.refs.add(id);d.test=o=>!(m309Only.has(d.id)&&/^CAD(?:172|174)-M302-/.test(o.id))&&((d.layers||[]).includes(o.layer)||d.refs.has(o.id)||!!d.test129?.(o))}
 const rain=['V-301','V-302','RT-101','M-101','M-102','M-103','M-104','M-105','RP-101A/B','RP-102A/B','RP-103A/B','RP-104'];
 const sources=[
  ['환기설비','M-009 확대덕트 평면도 / M-201 계통도','급기·배기 명칭 5개 XY 상대 정합','ventctx138','SA·EA 블록 내부 좌표 90개: 배치 변환 미확정'],
  ['피뢰·접지','E901~911 접지설비평면도 / E1201~1203 일반상세도','일부 XY 표시','ground','피뢰침·인하도선·접지극의 위치와 개별 형상'],
  ['옥외 우수','C-010 우수유역도 / C-011 우수계획평면도 / C-012 우수종단면도','C-011 248 / C-012 261 엔티티 판독 · X-BOX 미첨부 / 건축 좌표 미정합','rain','X-BOX.dwg 외부참조 또는 동일 좌표 건축 기준도 필요 · 독립 기준점 최대 7.14m 차이'],
  ['옥외 오수','C-013 오수계획평면도 / C-014 오수종단면도','C-013 244 / C-014 122 엔티티 판독 · 건축 좌표 미정합','sewer','공통 외부참조 X-BOX 또는 검증된 지상 기준점 필요'],
- ['옥외 급수','C-015 급수계획평면도','DWG 원본 확보 / 변환 대기','mains','2013 DWG → DXF 변환 후 건물 인입부·관경·매설 깊이'],
+ ['옥외 급수','C-015 급수계획평면도','C-015 151 엔티티 판독 · 건축 좌표 미정합','mains','외부참조 X-BOX 또는 공통 기준점 확보 후 건물 인입부·관경·매설 깊이'],
  ['배수구조물','C-016~021 배수구조물도','원본 목록 확보',null,'맨홀·집수정·배수 구조물 위치 정합'],
- ['위생·가스','M-301 계통도 / M-302~308 위생배관 평면도 / M-309~310 확대도','M-301 선형 345개 / 문자 52개 / M-309~310 B1 XY 247개 + M-302 B1·2F 신규 63선분 (설계 참고)','m302','M-302 1F·기타 층 및 옥외 M-007 배관 레이어, 실제 관경·Z'],
- ['빗물이용시설','M-501~503 빗물이용시설 평면도·계통·단면','M-502/503 신규 18개 설계 객체 · 장비 카드 6개 연결','rainplan173','개별 탱크 전체 외곽·높이·실제 배관 연결 미확정'],
+ ['위생·가스','M-301 계통도 / M-302~308 위생배관 평면도 / M-309~310 확대도','M-301 선형 345개 / 문자 52개 / M-309~310 B1 XY 247개 + M-302 누적 87선형 + 옥상 F-D 4기호 (설계 참고)','m302','R 레이어 반복 기호 제외, -R 실제 계통·미정합 구간 및 옥외 M-007·관경·Z 재검토'],
+ ['빗물이용시설','M-501~503 빗물이용시설 평면도·계통·단면','M-502/503 누적 27개 설계 객체 · 장비 카드 7개 연결','rainplan173','개별 탱크 전체 외곽·높이·실제 배관 연결 미확정'],
  ['저수조 상세','M-801~802 저수조 상세도 / M003 장비일람표','M-801 상세 사양 및 기존 3D 참조','water','실제 외곽·구획·접속 및 실물 사양 대조'],
  ['소방 기계','MF-003 계통도 / MF-004 소화펌프 확대 / MF-005~009 층별 / MF-010~011 상세도','일부 XY 표시','spr','관경·층별 배관·입상부·실제 Z']
 ];
