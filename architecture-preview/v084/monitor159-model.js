@@ -14,6 +14,7 @@ for(const [id,layer,block] of fireLinks144){const ids=idx.filter(({o})=>o.id.sta
 const ervRoom145={"ERV-104":{"106C83":"B1::auditorium","106C84":"B1::auditorium"},"ERV-101":{"106D7D":"4F::activity"},"ERV-102":{"106D0B":"2F::library","106D81":"4F::view","106D83":"4F::dance-a"},"ERV-103":{"106CC2":"1F::cafe","106CC3":"1F::cafe","106D0A":"2F::office","106D0C":"2F::office","106D40":"3F::multipurpose-b","106D41":"3F::program-c","106D42":"3F::counsel","106D43":"3F::program-a","106D7E":"4F::special-a","106D7F":"4F::special-a","106D80":"4F::special-b","106D82":"4F::dance-b"}};
 const groupMeta145=new Map([...linkedFire144.keys()].map(id=>[id,{disc:'fire',label:'동일 CAD 블록 분류',kind:'exact'}]));
 const matched145=new Set(),designRoom145=new Map();
+for(const [id,ref] of window.eco173Rain?.assets||[]){if(!by.has(ref))continue;add(id,ref);linkedFire144.set(id,[ref]);designRoom145.set(ref,'B1::rain');groupMeta145.set(id,{disc:'mech',label:'M503 설비 평면 원본 기호 위치 · 실제 설치 미확정',kind:'design'})}
 for(const [id,ms] of Object.entries(ervRoom145)){const refs=[];for(const [handle,rk] of Object.entries(ms)){const ref='CAD-M210-'+handle,o=by.get(ref);if(!o||o.layer!=='cad-erv-unit'||o.floor!==rk.split('::')[0])continue;refs.push(ref);matched145.add(ref);designRoom145.set(ref,rk);add(id,ref)}if(refs.length){linkedFire144.set(id,refs);groupMeta145.set(id,{disc:'mech',label:'M003·M201·M210 공간·풍량 대조',kind:'design'})}}
 for(const id of ['SS-1','WC-2','LAV-1','LAV-2','UR-1','UR-2','SPEC-W19-EMG','SPEC-W19-SPK','SPEC-W19-LED40','SPEC-W19-LED15']){
  const r=records.find(x=>x.id===id);const refs=[...(extras.get(id)||[]),...(r?.markers||[])].filter(x=>by.has(x));if(!refs.length)continue;linkedFire144.set(id,[...new Set(refs)]);groupMeta145.set(id,{disc:/EMG|SPK/.test(id)?'fire':id.startsWith('SPEC-W19')?'elec':'mech',label:id.startsWith('SPEC-W19')?'2019 증축 CAD 기호':'M309 기구 표기·배수 접속점',kind:'exact'});
@@ -38,6 +39,7 @@ const typeGroups145=[
  {id:'ventpipe',name:'통기 배관 (V)',disc:'mech',layer:'cad-water-vent',keys:'통기 배관 통기관 M302 M-302',cards:[],kind:'design'},
  {id:'waterunknown',name:'급수·급탕 여부 미확정 선형',disc:'mech',layers:['cad-water-unknown-a','cad-water-unknown-b'],keys:'상수 상수관 급수 급탕 배관 미분류',cards:[],kind:'candidate',note:'M309 미분류 레이어 - 및 -- · 급수·급탕으로 확정하지 않음'},
  {id:'gas2018',name:'3층 도시가스 배관 · 2018 공사 평면 참고',disc:'mech',layer:'cad-gas-2018',keys:'도시가스 가스관 가스배관 SPPG 50A 3층 옥외 2018 연장',cards:[],kind:'candidate',note:'공사 계통도 내 평면 표시 구간만 상대 XY 대조 · 실측/연결/표고 미확정'},
+ {id:'rainplan173',name:'빗물처리시설 설계 배치',disc:'mech',layers:['cad-rain-manhole','cad-rain-partition','cad-rain-equipment','cad-rain-pipe'],keys:'우수 빗물 저류조 저장조 맨홀 펌프 여과기 배관 M502 M503 M-502 M-503',cards:[],kind:'design',note:'M502·503 원본 위치 기반 18개 설계 참고 객체. 실제 수량·설치 표고 미확정'},
  {id:'rainpipe',name:'빗물 이용 배관 (R) 후보',disc:'mech',layer:'cad-water-reuse',keys:'우수 우수관 빗물 배관 저류 저장조',cards:[],kind:'candidate'},
  {id:'sprpipe',name:'스프링클러 배관·부속',disc:'fire',layers:['fs-spr-pipe','fs-spr-fitting'],keys:'소방 배관 스프링클러 소화수',cards:[],kind:'design'},
  {id:'hydrantpipe',name:'소화전 배관·입상관',disc:'fire',layers:['fs-hydrant-pipe','fs-riser-candidate131'],keys:'소방 배관 소화전 입상관 소화수',cards:[],kind:'candidate',note:'수평 선형과 입상관 대조 후보 · 실제 수직 연결 미확정'},
@@ -92,6 +94,7 @@ for(const g of typeGroups145)for(const id of g.cards){let refs=g.refs;
 
 const directBody=o=>o&&/^equip-/.test(o.layer);
 const unique=a=>[...new Set(a)];
+for(const [id] of window.eco173Rain?.assets||[])candidate145.delete(id);
 const models=records.map(c=>{
  const row=auditBy.get(c.id),descs=lib.descriptorFor(c.id),refs=unique([...(row?.valid||c.markers||[]),...(extras.get(c.id)||[]),...(row?.possible||[])]).filter(id=>by.has(id));
  return {c,descs,refs,classification:T.asset(c),originalBody:refs.some(id=>directBody(by.get(id)))};
@@ -117,7 +120,7 @@ const ervMesh=lib.descriptorFor('ERV-101').at(-1);let upgraded145=0;
 for(const id of typeGroups145.find(g=>g.id==='erv').refs){const o=by.get(id);if(!o||!ervMesh||o.shape142)continue;const old=o.box.slice(),center=[0,1,2].map(i=>(old[i]+old[i+3])/2),k=.85/Math.max(...ervMesh.ratio),[w,l,h]=ervMesh.ratio.map(x=>x*k),g=mesh.make('erv',w,l,h,[.14,.53,.57],center[0],center[1],center[2]-h/2);if(!g.v.length||!Array.from(g.v).every(Number.isFinite))continue;
 const box=[0,1,2].map(i=>Math.min(...Array.from(g.v).filter((_,j)=>j%3===i))).concat([0,1,2].map(i=>Math.max(...Array.from(g.v).filter((_,j)=>j%3===i))));o.original142={box:old,v:o.v,ind:o.ind,parts:o.parts};Object.assign(o,g,{box,shape145:true});o.reviewAction=[o.reviewAction,'M210 CAD 기호 중심의 입체 참고 형상 · 높이·외함 규격·개별 설치 모델은 현장 확인 필요'].filter(Boolean).join(' / ');upgraded145++;
 }
-const stat=r=>!r.descs.length?'no-shape':r.descs.every(d=>d.conceptOnly)?(r.refs.length?'concept-linked':'concept'):r.originalBody?'body':r.refs.some(id=>by.get(id)?.shape142||by.get(id)?.shape145||by.get(id)?.shape146||by.get(id)?.shape149)?'reference':r.refs.length?'marker':'unplaced';
+const stat=r=>!r.descs.length?'no-shape':r.descs.every(d=>d.conceptOnly)?(r.refs.length?'concept-linked':'concept'):r.originalBody?'body':r.refs.some(id=>by.get(id)?.shape142||by.get(id)?.shape145||by.get(id)?.shape146||by.get(id)?.shape149||by.get(id)?.shape173)?'reference':r.refs.length?'marker':'unplaced';
 const rows=models.map(r=>({...r,status:stat(r)})),tags={body:'건물 외형 참조',reference:'도면기호 입체 참조',marker:'CAD 기호 위치',unplaced:'좌표 미연계', 'no-shape':'형상 미등록',concept:'개념 모형 · 좌표 미연계','concept-linked':'개념 모형 · 위치 참고'},color={arch:'#536a88',mech:'#187c87',elec:'#a96c07',fire:'#c12e3d',unclassified:'#64748b'};
 const e=(tag,t,cls)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;if(cls)n.className=cls;return n},b=(t,fn)=>{const n=e('button',t);n.type='button';n.onclick=fn;return n},option=(sel,v,n)=>{const o=e('option',n);o.value=v;sel.append(o)};
 const css=e('style');css.textContent=`
