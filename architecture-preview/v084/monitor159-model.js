@@ -37,6 +37,7 @@ const typeGroups145=[
  {id:'drain',name:'배수 배관 (D)',disc:'mech',layer:'cad-water-drain',keys:'배수관 배수 배관 위생',cards:[],kind:'design'},
  {id:'ventpipe',name:'통기 배관 (V)',disc:'mech',layer:'cad-water-vent',keys:'통기 배관 통기관',cards:[],kind:'design'},
  {id:'waterunknown',name:'급수·급탕 여부 미확정 선형',disc:'mech',layers:['cad-water-unknown-a','cad-water-unknown-b'],keys:'상수 상수관 급수 급탕 배관 미분류',cards:[],kind:'candidate',note:'M309 미분류 레이어 - 및 -- · 급수·급탕으로 확정하지 않음'},
+ {id:'gas2018',name:'3층 도시가스 배관 · 2018 공사 평면 참고',disc:'mech',layer:'cad-gas-2018',keys:'도시가스 가스관 가스배관 SPPG 50A 3층 옥외 2018 연장',cards:[],kind:'candidate',note:'공사 계통도 내 평면 표시 구간만 상대 XY 대조 · 실측/연결/표고 미확정'},
  {id:'rainpipe',name:'빗물 이용 배관 (R) 후보',disc:'mech',layer:'cad-water-reuse',keys:'우수 우수관 빗물 배관 저류 저장조',cards:[],kind:'candidate'},
  {id:'sprpipe',name:'스프링클러 배관·부속',disc:'fire',layers:['fs-spr-pipe','fs-spr-fitting'],keys:'소방 배관 스프링클러 소화수',cards:[],kind:'design'},
  {id:'hydrantpipe',name:'소화전 배관·입상관',disc:'fire',layers:['fs-hydrant-pipe','fs-riser-candidate131'],keys:'소방 배관 소화전 입상관 소화수',cards:[],kind:'candidate',note:'수평 선형과 입상관 대조 후보 · 실제 수직 연결 미확정'},
