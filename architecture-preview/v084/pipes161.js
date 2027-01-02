@@ -18,6 +18,7 @@ const table=(headers,rows)=>{const sc=e('div');sc.style.cssText='overflow-x:auto
 function render(){
  const review=document.getElementById('lineReview151');if(review){
   const fold=e('details');fold.id='pipes161';fold.append(e('summary','냉난방 배관 규격·소방 선형 연결 대조'),e('p','냉매·응축수는 원본 CAD 속성, 소방은 이미 표시된 선형의 끝점 대조입니다. 실제 시공 위치·관경·흐름·연결은 확정하지 않습니다.'));
+  const shape=window.eco170Pipe;if(shape){const sn={sprinkler:'스프링클러',hydrant:'소화전',refrigerant:'냉매',drain:'응축수'},data=shape.summary(),total=data.reduce((n,r)=>n+r.converted,0);fold.append(e('p','V1.70 입체 관형: '+total+'개 CAD 객체 · 기존 표시 중심선 및 XY 범위 유지. 미변환 '+data.reduce((n,r)=>n+r.retained,0)+'개는 원표시 유지. 표시 폭(80/130 mm)은 실제 관경이 아닙니다.'),table(['배관','전체 객체','입체 변환','원표시 유지','3D 확인'],data.map(r=>[sn[r.kind],String(r.total),String(r.converted),String(r.retained),b(sn[r.kind]+' 3D 보기',()=>show(shape.records.filter(x=>x.kind===r.kind).map(x=>x.id),'CORE',sn[r.kind]+' CAD 배관',r.kind==='sprinkler'||r.kind==='hydrant'?'fire':'mech'))])));}
   const controls=e('div');controls.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center';
   const k=select('냉난방 배관 종류',[['refrigerant','냉매 배관'],['drain','응축수 배관']]),f=select('냉난방 배관 조회 층',[['CORE','본체 전체'],...floors.map(f=>[f,fn[f]])]),s=select('냉난방 배관 규격',[['all','전체 규격']]);const result=e('div');
   const sync=()=>{s.replaceChildren();for(const [v,t] of [['all','전체 규격'],...sizes(k.value).map(s=>[s,s]),['unknown','원본 규격 미기재']]){const o=e('option',t);o.value=v;s.append(o)}paint()};
@@ -29,7 +30,7 @@ function render(){
  }
  const anchor=document.querySelector('.m144links');if(anchor&&typeof updateInspect86==='function'){
   const box=e('div');box.id='pipes161Inspect';anchor.after(box);let last;const prev=updateInspect86;updateInspect86=function(){prev();if(last===selected)return;last=selected;box.replaceChildren();const h=hmap.get(selected);if(h){const [id,f,k,s,d]=h;box.append(e('strong',kind(k)+' · 원본 CAD 규격'),e('p',s?s+(k==='refrigerant'?' mm':''):'원본 규격 미기재 (인접 배관에서 추정하지 않음)'));if(d)box.append(e('p','원본 방향 코드 '+d+' · 실제 흐름 방향 미확정'));box.append(b('같은 층·규격 보기',()=>show(filter(k,s||'unknown',f).map(r=>r[0]),f,kind(k)+' · '+(s||'규격 미기재'),'mech')))}
-  const r=fmap.get(selected);if(r){const a=group(selected);box.append(e('strong',fname(r)+' · 끝점 대조'),e('p',r.skip.includes(selected)?'표시 형상에서 끝점 복원 제외':a.length+'개 선형 비교 묶음 · 실제 연결·관경 미확정'));if(a.length>1)box.append(b('같은 묶음 3D 보기',()=>show(a,r.f,fname(r)+' 끝점 비교 묶음','fire')))}};updateInspect86()
+  const sr=window.eco170Pipe?.records.find(x=>x.id===selected);if(sr)box.append(e('p',sr.count?'입체 관형 · CAD 표시 폭 '+sr.widths.join('/')+' mm · 실제 관경·높이 미확정':'형상 복원 불명확 · 기존 평면 표시 유지'));const r=fmap.get(selected);if(r){const a=group(selected);box.append(e('strong',fname(r)+' · 끝점 대조'),e('p',r.skip.includes(selected)?'표시 형상에서 끝점 복원 제외':a.length+'개 선형 비교 묶음 · 실제 연결·관경 미확정'));if(a.length>1)box.append(b('같은 묶음 3D 보기',()=>show(a,r.f,fname(r)+' 끝점 비교 묶음','fire')))}};updateInspect86()
  }
 }
 window.eco161={summary,filter,group,render};
