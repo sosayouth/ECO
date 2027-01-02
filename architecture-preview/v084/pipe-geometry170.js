@@ -41,19 +41,23 @@ function mesh(segs){
 }
 for(const f of floors)for(const prefix of ['FIRE_','CADHVAC_']){
  if(!P.groups[prefix+f])continue;
- for(const o of getGroup(prefix+f)){
+ const group=getGroup(prefix+f),raw=P.groups[prefix+f],source=prefix==='FIRE_'&&raw.items?new Map(raw.items.map(o=>[o.id,o])):null,rv=source?new Float32Array(decode(raw.positions)):null,ri=source?new Uint16Array(decode(raw.indices)):null;
+ for(const o of group){
   const kind=mapping[o.layer];if(!kind)continue;
-  const segs=analyze(o),r={id:o.id,floor:f,kind,count:0};
+  const r={id:o.id,floor:f,kind,count:0};
+  if(window.eco132?.tubes?.has(o.id)){r.already=true;records.push(r);continue;}
+  const original=source?.get(o.id),input=original?{...original,v:rv,ind:ri}:o,segs=analyze(input);
   if(segs){
    const m=mesh(segs);
    // Keep prior XY footprint and source reference, no extrapolated routes.
-   if([0,1,3,4].every(j=>Math.abs(m.box[j]-o.box[j])<.001)){
+   if([0,1,3,4].every(j=>Math.abs(m.box[j]-input.box[j])<.001)){
     Object.assign(o,m);o.pipeShape170='원본 CAD 표시 띠 중심선 기반 입체 관형 · 표시 폭 80/130 mm · 실제 관경·높이·연결 미확정';
+    if(o.displayExtrusion129){o.reviewAction=(o.reviewAction||'').replace(/ \/ 0\.14m 표시용 두께\(관경 아님\)\. 기존 설계 XY 및 가상 Z 중심 유지\.$/,'');o.displayExtrusion129=false;}
     o.issue=(o.issue?o.issue+' / ':'')+o.pipeShape170;r.count=segs.length;r.widths=[...new Set(segs.map(s=>Math.round(s.radius*2000)))];converted.set(o.id,r);
    }
   }
   records.push(r);
  }
 }
-window.eco170Pipe={records,converted,summary:()=>Object.keys(mapping).map(l=>{const kind=mapping[l],all=records.filter(r=>r.kind===kind),ok=all.filter(r=>r.count);return {kind,total:all.length,converted:ok.length,retained:all.length-ok.length,segments:ok.reduce((n,r)=>n+r.count,0)}})};
+window.eco170Pipe={records,converted,summary:()=>Object.keys(mapping).map(l=>{const kind=mapping[l],all=records.filter(r=>r.kind===kind),ok=all.filter(r=>r.count);return {kind,total:all.length,converted:ok.length,already:all.filter(r=>r.already).length,retained:all.filter(r=>!r.count&&!r.already).length,segments:ok.reduce((n,r)=>n+r.count,0)}})};
 })();
